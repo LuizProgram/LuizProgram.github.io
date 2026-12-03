@@ -5,7 +5,15 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{--c:#4f46e5;--bg:#f3f4f7;--t:#14161c;--s:#fff;--m:#6b7280}
-@media(prefers-color-scheme:dark){:root{--bg:#0c0d11;--t:#f1f2f6;--s:#17181e;--m:#9aa0ad}}
+@media(prefers-color-scheme:dark){:root:not([data-th]){--bg:#0c0d11;--t:#f1f2f6;--s:#17181e;--m:#9aa0ad}}
+:root[data-th=claro]{--bg:#f3f4f7;--t:#14161c;--s:#fff;--m:#6b7280}
+:root[data-th=sepia]{--bg:#efe4cc;--t:#3b2f1e;--s:#f8f0dc;--m:#8a7556}
+:root[data-th=escuro]{--bg:#0c0d11;--t:#f1f2f6;--s:#17181e;--m:#9aa0ad}
+:root[data-th=noite]{--bg:#16110a;--t:#e8cfa0;--s:#221a10;--m:#a08a62}
+#rd.sepia{background:#cfc3a6}#rd.sepia .pgw{background:#f3e8cd}#rd.sepia .pgw canvas:first-child{mix-blend-mode:multiply}
+#rd.escuro{background:#000}#rd.escuro .pgw{background:#000}#rd.escuro .pgw canvas:first-child{filter:invert(.92) hue-rotate(180deg)}
+#rd.noite{background:#080604}#rd.noite .pgw{background:#0d0a06}#rd.noite .pgw canvas:first-child{filter:invert(.9) hue-rotate(180deg) sepia(.55) brightness(.85)}
+.sw{display:inline-block;width:34px;height:34px;border-radius:50%;padding:0;margin:4px 8px 4px 0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font:16px/1.4 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--t);padding:calc(env(safe-area-inset-top) + 12px) 18px calc(100px + env(safe-area-inset-bottom))}
 small{color:var(--m);font-size:13px}h2{font:700 30px ui-serif,Georgia,serif;margin:8px 0 14px}
@@ -31,12 +39,12 @@ nav b{flex:1;text-align:center;padding:11px 0;font-size:13px;font-weight:600;col
 .dm .pgw canvas:last-child{touch-action:none}
 #pn{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:12px;background:#000a;color:#fff;font-size:13px;padding:5px 11px;border-radius:14px}
 .tb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:2px;background:#1c1d22ee;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:5px;border-radius:26px;box-shadow:0 6px 24px #0006}
-.tb button{background:none;color:#fff;margin:0;padding:9px 10px;border-radius:18px;font-size:18px}.tb .on{background:var(--c)}
+.tb button{background:none;color:#fff;margin:0;padding:9px 7px;border-radius:18px;font-size:17px}.tb .on{background:var(--c)}
 </style></head><body>
 <div id=v></div>
 <nav><b data-t=hoje>Hoje</b><b data-t=livros>Livros</b><b data-t=stats>Stats</b><b data-t=cfg>Ajustes</b></nav>
 <div id=rd hidden><div id=wr><div id=pages></div></div><div id=pn></div>
-<div class=tb><button onclick=cl()>✕</button><button id=bd onclick=tg()>✏️</button><button data-k=pen onclick="tl('pen')">🖊</button><button data-k=hl onclick="tl('hl')">🖍</button><button data-k=er onclick="tl('er')">🧽</button><button id=cb onclick=cc()>●</button><button onclick=und()>↩</button><button onclick="zb(.8)">−</button><button onclick="zb(1.25)">+</button></div></div>
+<div class=tb><button onclick=cl()>✕</button><button id=bd onclick=tg()>✏️</button><button data-k=pen onclick="tl('pen')">🖊</button><button data-k=hl onclick="tl('hl')">🖍</button><button data-k=er onclick="tl('er')">🧽</button><button id=cb onclick=cc()>●</button><button onclick=und()>↩</button><button onclick=rt()>Aa</button><button onclick="zb(.8)">−</button><button onclick="zb(1.25)">+</button></div></div>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const $=s=>document.querySelector(s),L=localStorage,esc=s=>String(s).replace(/[<>&"]/g,c=>'&#'+c.charCodeAt()+';');
@@ -63,11 +71,11 @@ livros(){return`<h2>Livros</h2>${S.books.map(b=>`<div class=card><div class=cv s
 stats(){const w=S.ses.filter(s=>(new Date()-new Date(s.d))/864e5<7),tm=sum(S.ses,'m'),tp=sum(S.ses,'p'),wd=[0,0,0,0,0,0,0],N=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],fin=S.books.filter(b=>b.page>=b.pages).length,t=(a,b)=>`<div class=tile><b>${a}</b><small>${b}</small></div>`,m7=[...Array(7)].map((_,i)=>[ 'DSTQQSS'[back(i).getDay()],S.ses.filter(s=>s.d==day(back(i))).reduce((x,s)=>x+s.m,0)]),mx=Math.max(1,...m7.map(x=>x[1]));
 S.ses.forEach(s=>wd[new Date(s.d+'T12:00').getDay()]+=s.m);
 return`<h2>Estatísticas</h2><div class="card col"><small>Minutos nos últimos 7 dias</small><div class=bars style="margin-top:12px">${m7.map(([l,v])=>`<div><i style="height:${v/mx*100}%"></i><small>${l}</small></div>`).join('')}</div></div><div class=g>${t(streak(),'dias de sequência')}${t(sum(w,'p'),'páginas na semana')}${t(sum(w,'m')+' min','lidos na semana')}${t(days().length?Math.round(tm/days().length)+' min':'–','média por dia lido')}${t(tm?Math.round(tp/(tm/60)):'–','páginas por hora')}${t(tm?N[wd.indexOf(Math.max(...wd))]:'–','dia mais lido')}${t((tm/60).toFixed(1)+' h','tempo total')}${t(fin+'/'+S.goal,'livros na meta')}</div>`},
-cfg(){return`<h2>Ajustes</h2><div class="card col">Cor do app<input type=color value=${S.color} onchange="S.color=this.value;save();R()">Meta de livros no ano<input type=number value=${S.goal} onchange="S.goal=+this.value||1;save()"><button onclick=exp()>Exportar backup (JSON)</button></div><small>Lembrete diário: por enquanto, use o app Atalhos do iPhone.</small>`}};
-function R(){document.documentElement.style.setProperty('--c',S.color);$('#v').innerHTML=V[tab]();document.querySelectorAll('nav b').forEach(b=>b.className=b.dataset.t==tab?'on':'')}
+cfg(){return`<h2>Ajustes</h2><div class="card col">Tema<div>${[['','Auto'],['claro','Claro'],['sepia','Sépia'],['escuro','Escuro'],['noite','Noite']].map(([k,n])=>`<button style="${(S.th||'')==k?'outline:2px solid var(--c)':''}" onclick="S.th='${k}';save();R()">${n}</button>`).join('')}</div><br>Cor de destaque<div>${['#4f46e5','#0f766e','#b45309','#be123c','#334155'].map(c=>`<button class=sw style="background:${c}" onclick="S.color='${c}';save();R()"></button>`).join('')}</div><br>Tema do leitor de PDF: botão Aa na barra do PDF.<br>Meta de livros no ano<input type=number value=${S.goal} onchange="S.goal=+this.value||1;save()"><button onclick=exp()>Exportar backup (JSON)</button></div><small>Lembrete diário: por enquanto, use o app Atalhos do iPhone.</small>`}};
+function R(){document.documentElement.style.setProperty('--c',S.color);if(S.th)document.documentElement.dataset.th=S.th;else delete document.documentElement.dataset.th;$('#v').innerHTML=V[tab]();document.querySelectorAll('nav b').forEach(b=>b.className=b.dataset.t==tab?'on':'')}
 document.querySelectorAll('nav b').forEach(b=>b.onclick=()=>{tab=b.dataset.t;R()});
-function start(){AC=new(window.AudioContext||webkitAudioContext)();AC.resume();L.ts=Date.now();L.bp='';R()}
-function stop(){const m=Math.max(1,Math.round((Date.now()-L.ts)/6e4)),b=cur(),p=Math.max(0,+prompt('Quantas páginas você leu? ('+m+' min)','0')||0);S.ses.push({d:day(),m,p,b:b&&b.id});if(b)b.page=Math.min(b.pages,b.page+p);L.ts='';save();R()}
+function start(){wake(true);AC=new(window.AudioContext||webkitAudioContext)();AC.resume();L.ts=Date.now();L.bp='';R()}
+function stop(){wake(false);const m=Math.max(1,Math.round((Date.now()-L.ts)/6e4)),b=cur(),p=Math.max(0,+prompt('Quantas páginas você leu? ('+m+' min)','0')||0);S.ses.push({d:day(),m,p,b:b&&b.id});if(b)b.page=Math.min(b.pages,b.page+p);L.ts='';save();R()}
 function beep(){try{const o=AC.createOscillator();o.connect(AC.destination);o.frequency.value=880;o.start();setTimeout(()=>o.stop(),1500)}catch(e){}navigator.vibrate&&navigator.vibrate(500)}
 setInterval(()=>{const e=$('#tm');if(!e||!+L.ts)return;const s=(Date.now()-L.ts)/1e3|0,g=gmin()*60;e.textContent=s<g?mm(g-s):'+'+mm(s-g);$('#rg').style.strokeDashoffset=565.5*(1-Math.min(1,s/g));if(s>=g&&!L.bp){L.bp=1;beep()}},500);
 async function add(){const f=$('#nf').files[0],id=Date.now();let n=+$('#np').value;if(!$('#nt').value)return alert('Informe o título');if(f){const buf=await f.arrayBuffer();await idb('put',id,buf);if(!n)n=(await pdfjsLib.getDocument({data:buf.slice(0)}).promise).numPages}if(!n)return alert('Informe o total de páginas');S.books.push({id,title:$('#nt').value,pages:n,page:0,pdf:!!f});S.cur=S.cur||id;save();R()}
@@ -78,7 +86,7 @@ const COL=['#1a5cff','#e5252a','#111111','#16a34a','#f59e0b'],wr=$('#wr'),P=$('#
 let rd,Z=1,obs,cp=1,mx=0,my=0,ox=0,oy=0,pd=0,pk=1;
 const pw=()=>innerWidth*Z,ph=()=>pw()*rd.ar,pgEl=n=>P.children[n-1],A=n=>rd.a[n]||(rd.a[n]=[]),sv=()=>L['a'+rd.id]=JSON.stringify(rd.a);
 async function openPdf(id){const b=S.books.find(x=>x.id==id),pdf=await pdfjsLib.getDocument({data:await idb('get',id)}).promise,v=(await pdf.getPage(1)).getViewport({scale:1});
-rd={id,pdf,ar:v.height/v.width,a:JSON.parse(L['a'+id]||'{}'),tool:'pen',ci:0,draw:false};Z=1;$('#rd').hidden=false;tl('pen');$('#cb').style.color=COL[0];build();wr.scrollTop=((+L['p'+id]||1)-1)*(ph()+10)}
+rd={id,pdf,ar:v.height/v.width,a:JSON.parse(L['a'+id]||'{}'),tool:'pen',ci:0,draw:false};Z=1;$('#rd').className=S.rt||'';$('#rd').hidden=false;wake(true);tl('pen');$('#cb').style.color=COL[0];build();wr.scrollTop=((+L['p'+id]||1)-1)*(ph()+10)}
 function build(){P.innerHTML='';P.style.width=pw()+'px';obs&&obs.disconnect();obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?draw(+e.target.dataset.n):free(e.target)),{root:wr,rootMargin:'120% 0px'});
 for(let n=1;n<=rd.pdf.numPages;n++){const d=document.createElement('div');d.className='pgw';d.dataset.n=n;d.style.cssText=`width:${pw()}px;height:${ph()}px`;P.append(d);obs.observe(d)}}
 async function draw(n){const d=pgEl(n);if(!d||d.dataset.z==Z)return;d.dataset.z=Z;const p=await rd.pdf.getPage(n),w=pw(),b=p.getViewport({scale:1}),k=Math.min(w*Math.min(devicePixelRatio,2)/b.width,Math.sqrt(1.2e7/(b.width*b.height))),v=p.getViewport({scale:k}),c=document.createElement('canvas'),o=document.createElement('canvas');
@@ -91,8 +99,11 @@ o.onpointerdown=e=>{if(!rd.draw)return;o.setPointerCapture(e.pointerId);if(rd.to
 o.onpointermove=e=>{if(!rd.draw)return;if(rd.tool=='er'){if(e.buttons)er(e)}else if(s){s.p.push(pt(e));paint(n)}};
 o.onpointerup=()=>{s=null;sv()}}
 const tl=t=>{rd.tool=t;document.querySelectorAll('.tb [data-k]').forEach(b=>b.className=b.dataset.k==t?'on':'')},cc=()=>{rd.ci=(rd.ci+1)%COL.length;$('#cb').style.color=COL[rd.ci]},und=()=>{A(cp).pop();sv();paint(cp)};
+const RT=['','sepia','escuro','noite'],rt=()=>{S.rt=RT[(RT.indexOf(S.rt||'')+1)%4];save();$('#rd').className=S.rt};
+let WL;const wake=async on=>{try{if(on)WL=await navigator.wakeLock.request('screen');else{WL&&WL.release();WL=null}}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(+L.ts||!$('#rd').hidden))wake(true)});
 function tg(){rd.draw=!rd.draw;$('#bd').className=rd.draw?'on':'';P.classList.toggle('dm',rd.draw)}
-function cl(){$('#rd').hidden=true;obs.disconnect();P.innerHTML='';rd.pdf.destroy()}
+function cl(){wake(false);$('#rd').hidden=true;obs.disconnect();P.innerHTML='';rd.pdf.destroy()}
 function setZ(z){z=Math.min(4,Math.max(1,z));const r=z/Z;Z=z;build();wr.scrollLeft=ox*r-mx;wr.scrollTop=oy*r-my}
 function zb(f){mx=innerWidth/2;my=wr.clientHeight/2;ox=wr.scrollLeft+mx;oy=wr.scrollTop+my;setZ(Z*f)}
 const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
