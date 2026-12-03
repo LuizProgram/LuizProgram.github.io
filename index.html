@@ -1,0 +1,105 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Leitura">
+<link rel="manifest" href="manifest.json"><title>Leitura</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--c:#4f46e5;--bg:#f3f4f7;--t:#14161c;--s:#fff;--m:#6b7280}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0d11;--t:#f1f2f6;--s:#17181e;--m:#9aa0ad}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.4 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--t);padding:calc(env(safe-area-inset-top) + 12px) 18px calc(100px + env(safe-area-inset-bottom))}
+small{color:var(--m);font-size:13px}h2{font:700 30px ui-serif,Georgia,serif;margin:8px 0 14px}
+header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px}
+h1{font:700 56px/1 ui-serif,Georgia,serif;margin:0;letter-spacing:-1px}h1 span{font:500 16px -apple-system,sans-serif;color:var(--m);margin-left:6px;letter-spacing:0}
+.wk{display:flex;gap:5px}.dt{width:26px;height:26px;border-radius:50%;background:var(--s);font-size:11px;display:grid;place-items:center;color:var(--m)}.dt.on{background:var(--c);color:#fff;font-weight:700}
+.hero{position:relative;width:250px;height:250px;margin:22px auto}.hero svg{width:100%;height:100%;transform:rotate(-90deg)}
+.hero circle{fill:none;stroke-width:12;stroke-linecap:round}.tr{stroke:var(--s)}.pr{stroke:var(--c);transition:stroke-dashoffset .5s}
+.ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#tm{font:700 54px ui-serif,Georgia,serif;font-variant-numeric:tabular-nums}
+.card{background:var(--s);border-radius:22px;padding:16px;margin:12px 0;display:flex;gap:14px;align-items:center}.card.col{display:block}
+.cv{flex:none;width:54px;height:76px;border-radius:6px 10px 10px 6px;color:#fff;font:700 28px ui-serif,serif;display:grid;place-items:center;box-shadow:inset 4px 0 0 #0003}
+.fl{flex:1;min-width:0}.bar{height:7px;background:var(--bg);border-radius:4px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:4px}
+button,input{font:inherit;padding:11px 14px;border-radius:14px;border:0;background:var(--bg);color:var(--t);margin:3px 3px 3px 0}input{width:100%;margin:4px 0;background:var(--bg)}
+.btn{width:100%;background:var(--c);color:#fff;padding:17px;font-weight:700;font-size:17px;border-radius:18px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--s);border-radius:20px;padding:16px}.tile b{display:block;font:700 28px ui-serif,Georgia,serif}
+.bars{display:flex;gap:8px;height:130px;align-items:flex-end}.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}.bars i{display:block;width:100%;background:var(--c);border-radius:6px;min-height:3px;opacity:.9}
+nav{position:fixed;left:18px;right:18px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;background:color-mix(in srgb,var(--s) 80%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:26px;padding:6px;box-shadow:0 6px 24px #0002}
+nav b{flex:1;text-align:center;padding:11px 0;font-size:13px;font-weight:600;color:var(--m);border-radius:20px}nav b.on{background:var(--c);color:#fff}
+#rd{position:fixed;inset:0;background:#6b6f78;z-index:9;display:flex;flex-direction:column}#rd[hidden]{display:none}
+#wr{flex:1;overflow:auto;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top)}
+#pages{padding:8px 0}.pgw{position:relative;margin:0 0 10px;background:#fff;box-shadow:0 1px 6px #0005}.pgw canvas{position:absolute;inset:0;width:100%;height:100%}
+.dm .pgw canvas:last-child{touch-action:none}
+#pn{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:12px;background:#000a;color:#fff;font-size:13px;padding:5px 11px;border-radius:14px}
+.tb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:2px;background:#1c1d22ee;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:5px;border-radius:26px;box-shadow:0 6px 24px #0006}
+.tb button{background:none;color:#fff;margin:0;padding:9px 10px;border-radius:18px;font-size:18px}.tb .on{background:var(--c)}
+</style></head><body>
+<div id=v></div>
+<nav><b data-t=hoje>Hoje</b><b data-t=livros>Livros</b><b data-t=stats>Stats</b><b data-t=cfg>Ajustes</b></nav>
+<div id=rd hidden><div id=wr><div id=pages></div></div><div id=pn></div>
+<div class=tb><button onclick=cl()>✕</button><button id=bd onclick=tg()>✏️</button><button data-k=pen onclick="tl('pen')">🖊</button><button data-k=hl onclick="tl('hl')">🖍</button><button data-k=er onclick="tl('er')">🧽</button><button id=cb onclick=cc()>●</button><button onclick=und()>↩</button><button onclick="zb(.8)">−</button><button onclick="zb(1.25)">+</button></div></div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=s=>document.querySelector(s),L=localStorage,esc=s=>String(s).replace(/[<>&"]/g,c=>'&#'+c.charCodeAt()+';');
+let S=JSON.parse(L.rt||'{"books":[],"ses":[],"goal":12,"color":"#4f46e5"}'),tab='hoje',AC;
+const save=()=>L.rt=JSON.stringify(S);
+const day=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const days=()=>[...new Set(S.ses.map(s=>s.d))];
+const LAD=[[3,5],[7,7],[10,10],[14,15],[21,20],[28,30],[42,45]];
+const gmin=()=>{const n=days().includes(day())?days().length:days().length+1;return(LAD.find(x=>n<=x[0])||[0,60])[1]};
+const streak=()=>{const D=new Set(days());let d=new Date(),n=0;if(!D.has(day(d)))d.setDate(d.getDate()-1);while(D.has(day(d))){n++;d.setDate(d.getDate()-1)}return n};
+const cur=()=>S.books.find(b=>b.id==S.cur)||S.books[0],pct=b=>Math.round(100*b.page/b.pages);
+const sum=(a,k)=>a.reduce((x,s)=>x+s[k],0),mm=s=>String(s/60|0).padStart(2,0)+':'+String(s%60).padStart(2,0);
+const cv=b=>{let h=0;for(const c of b.title)h=(h*31+c.charCodeAt())%360;return`linear-gradient(145deg,hsl(${h} 45% 42%),hsl(${(h+40)%360} 45% 26%))`};
+const back=n=>{const d=new Date();d.setDate(d.getDate()-6+n);return d};
+const db=new Promise(r=>{const q=indexedDB.open('rt',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>r(q.result)});
+const idb=async(m,k,v)=>{const d=await db;return new Promise(r=>{const o=d.transaction('p',m=='get'?'readonly':'readwrite').objectStore('p');const q=m=='get'?o.get(k):o.put(v,k);q.onsuccess=()=>r(q.result)})};
+const V={
+hoje(){const b=cur(),g=gmin(),run=+L.ts,D=new Set(days());
+return`<header><div><small>Sequência</small><h1>${streak()}<span>dias</span></h1></div><div class=wk>${[...Array(7)].map((_,i)=>`<div class="dt${D.has(day(back(i)))?' on':''}">${'DSTQQSS'[back(i).getDay()]}</div>`).join('')}</div></header>
+<div class=hero><svg viewBox="0 0 200 200"><circle class=tr cx=100 cy=100 r=90 /><circle id=rg class=pr cx=100 cy=100 r=90 stroke-dasharray=565.5 stroke-dashoffset=565.5 /></svg><div class=ctr><div id=tm>${mm(g*60)}</div><small>meta de hoje · ${g} min</small></div></div>
+<button class=btn onclick="${run?'stop()':'start()'}">${run?'Finalizar leitura':'Começar a ler'}</button>
+${b?`<div class=card><div class=cv style="background:${cv(b)}">${esc(b.title[0])}</div><div class=fl><b>${esc(b.title)}</b><div class=bar><i style="width:${pct(b)}%"></i></div><small>página ${b.page} de ${b.pages} · ${pct(b)}%</small></div></div>`:'<div class=card>Adicione um livro na aba Livros.</div>'}`},
+livros(){return`<h2>Livros</h2>${S.books.map(b=>`<div class=card><div class=cv style="background:${cv(b)}">${esc(b.title[0])}</div><div class=fl><b>${esc(b.title)}</b> <small>${pct(b)}%</small><div class=bar><i style="width:${pct(b)}%"></i></div><button onclick="S.cur=${b.id};save();R()">${cur()&&cur().id==b.id?'✔ Lendo agora':'Ler este'}</button>${b.pdf?`<button onclick="openPdf(${b.id})">📄 PDF</button>`:''}<button onclick="del(${b.id})">Remover</button></div></div>`).join('')}<div class="card col"><b>Novo livro</b><input id=nt placeholder="Título"><input id=np type=number placeholder="Total de páginas (vazio = pegar do PDF)"><input id=nf type=file accept=application/pdf><button class=btn onclick=add()>Adicionar</button></div>`},
+stats(){const w=S.ses.filter(s=>(new Date()-new Date(s.d))/864e5<7),tm=sum(S.ses,'m'),tp=sum(S.ses,'p'),wd=[0,0,0,0,0,0,0],N=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],fin=S.books.filter(b=>b.page>=b.pages).length,t=(a,b)=>`<div class=tile><b>${a}</b><small>${b}</small></div>`,m7=[...Array(7)].map((_,i)=>[ 'DSTQQSS'[back(i).getDay()],S.ses.filter(s=>s.d==day(back(i))).reduce((x,s)=>x+s.m,0)]),mx=Math.max(1,...m7.map(x=>x[1]));
+S.ses.forEach(s=>wd[new Date(s.d+'T12:00').getDay()]+=s.m);
+return`<h2>Estatísticas</h2><div class="card col"><small>Minutos nos últimos 7 dias</small><div class=bars style="margin-top:12px">${m7.map(([l,v])=>`<div><i style="height:${v/mx*100}%"></i><small>${l}</small></div>`).join('')}</div></div><div class=g>${t(streak(),'dias de sequência')}${t(sum(w,'p'),'páginas na semana')}${t(sum(w,'m')+' min','lidos na semana')}${t(days().length?Math.round(tm/days().length)+' min':'–','média por dia lido')}${t(tm?Math.round(tp/(tm/60)):'–','páginas por hora')}${t(tm?N[wd.indexOf(Math.max(...wd))]:'–','dia mais lido')}${t((tm/60).toFixed(1)+' h','tempo total')}${t(fin+'/'+S.goal,'livros na meta')}</div>`},
+cfg(){return`<h2>Ajustes</h2><div class="card col">Cor do app<input type=color value=${S.color} onchange="S.color=this.value;save();R()">Meta de livros no ano<input type=number value=${S.goal} onchange="S.goal=+this.value||1;save()"><button onclick=exp()>Exportar backup (JSON)</button></div><small>Lembrete diário: por enquanto, use o app Atalhos do iPhone.</small>`}};
+function R(){document.documentElement.style.setProperty('--c',S.color);$('#v').innerHTML=V[tab]();document.querySelectorAll('nav b').forEach(b=>b.className=b.dataset.t==tab?'on':'')}
+document.querySelectorAll('nav b').forEach(b=>b.onclick=()=>{tab=b.dataset.t;R()});
+function start(){AC=new(window.AudioContext||webkitAudioContext)();AC.resume();L.ts=Date.now();L.bp='';R()}
+function stop(){const m=Math.max(1,Math.round((Date.now()-L.ts)/6e4)),b=cur(),p=Math.max(0,+prompt('Quantas páginas você leu? ('+m+' min)','0')||0);S.ses.push({d:day(),m,p,b:b&&b.id});if(b)b.page=Math.min(b.pages,b.page+p);L.ts='';save();R()}
+function beep(){try{const o=AC.createOscillator();o.connect(AC.destination);o.frequency.value=880;o.start();setTimeout(()=>o.stop(),1500)}catch(e){}navigator.vibrate&&navigator.vibrate(500)}
+setInterval(()=>{const e=$('#tm');if(!e||!+L.ts)return;const s=(Date.now()-L.ts)/1e3|0,g=gmin()*60;e.textContent=s<g?mm(g-s):'+'+mm(s-g);$('#rg').style.strokeDashoffset=565.5*(1-Math.min(1,s/g));if(s>=g&&!L.bp){L.bp=1;beep()}},500);
+async function add(){const f=$('#nf').files[0],id=Date.now();let n=+$('#np').value;if(!$('#nt').value)return alert('Informe o título');if(f){const buf=await f.arrayBuffer();await idb('put',id,buf);if(!n)n=(await pdfjsLib.getDocument({data:buf.slice(0)}).promise).numPages}if(!n)return alert('Informe o total de páginas');S.books.push({id,title:$('#nt').value,pages:n,page:0,pdf:!!f});S.cur=S.cur||id;save();R()}
+function del(id){if(confirm('Remover livro?')){S.books=S.books.filter(b=>b.id!=id);save();R()}}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)]));a.download='leitura-backup.json';a.click()}
+/* ===== Leitor de PDF: rolagem contínua, zoom por pinça, anotações ===== */
+const COL=['#1a5cff','#e5252a','#111111','#16a34a','#f59e0b'],wr=$('#wr'),P=$('#pages');
+let rd,Z=1,obs,cp=1,mx=0,my=0,ox=0,oy=0,pd=0,pk=1;
+const pw=()=>innerWidth*Z,ph=()=>pw()*rd.ar,pgEl=n=>P.children[n-1],A=n=>rd.a[n]||(rd.a[n]=[]),sv=()=>L['a'+rd.id]=JSON.stringify(rd.a);
+async function openPdf(id){const b=S.books.find(x=>x.id==id),pdf=await pdfjsLib.getDocument({data:await idb('get',id)}).promise,v=(await pdf.getPage(1)).getViewport({scale:1});
+rd={id,pdf,ar:v.height/v.width,a:JSON.parse(L['a'+id]||'{}'),tool:'pen',ci:0,draw:false};Z=1;$('#rd').hidden=false;tl('pen');$('#cb').style.color=COL[0];build();wr.scrollTop=((+L['p'+id]||1)-1)*(ph()+10)}
+function build(){P.innerHTML='';P.style.width=pw()+'px';obs&&obs.disconnect();obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?draw(+e.target.dataset.n):free(e.target)),{root:wr,rootMargin:'120% 0px'});
+for(let n=1;n<=rd.pdf.numPages;n++){const d=document.createElement('div');d.className='pgw';d.dataset.n=n;d.style.cssText=`width:${pw()}px;height:${ph()}px`;P.append(d);obs.observe(d)}}
+async function draw(n){const d=pgEl(n);if(!d||d.dataset.z==Z)return;d.dataset.z=Z;const p=await rd.pdf.getPage(n),w=pw(),b=p.getViewport({scale:1}),k=Math.min(w*Math.min(devicePixelRatio,2)/b.width,Math.sqrt(1.2e7/(b.width*b.height))),v=p.getViewport({scale:k}),c=document.createElement('canvas'),o=document.createElement('canvas');
+c.width=o.width=v.width;c.height=o.height=v.height;d.style.height=w*b.height/b.width+'px';const t=p.render({canvasContext:c.getContext('2d'),viewport:v});d.t=t;
+try{await t.promise}catch(e){return}if(d.dataset.z!=Z)return;d.replaceChildren(c,o);bind(o,n);paint(n)}
+function free(d){d.t&&d.t.cancel();d.replaceChildren();delete d.dataset.z}
+function paint(n){const o=pgEl(n)&&pgEl(n).querySelector('canvas:last-child');if(!o)return;const x=o.getContext('2d'),W=o.width,H=o.height;x.clearRect(0,0,W,H);x.lineCap=x.lineJoin='round';for(const s of A(n)){x.beginPath();x.globalAlpha=s.t=='hl'?.35:1;x.strokeStyle=s.c;x.lineWidth=W*(s.t=='hl'?.022:.003);s.p.forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0]*W,q[1]*H));x.stroke()}}
+function bind(o,n){let s=null;const pt=e=>{const r=o.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]},er=e=>{const[x,y]=pt(e);rd.a[n]=A(n).filter(t=>!t.p.some(q=>Math.hypot(q[0]-x,(q[1]-y)*rd.ar)<.03));paint(n)};
+o.onpointerdown=e=>{if(!rd.draw)return;o.setPointerCapture(e.pointerId);if(rd.tool=='er')return er(e);s={t:rd.tool,c:COL[rd.ci],p:[pt(e)]};A(n).push(s)};
+o.onpointermove=e=>{if(!rd.draw)return;if(rd.tool=='er'){if(e.buttons)er(e)}else if(s){s.p.push(pt(e));paint(n)}};
+o.onpointerup=()=>{s=null;sv()}}
+const tl=t=>{rd.tool=t;document.querySelectorAll('.tb [data-k]').forEach(b=>b.className=b.dataset.k==t?'on':'')},cc=()=>{rd.ci=(rd.ci+1)%COL.length;$('#cb').style.color=COL[rd.ci]},und=()=>{A(cp).pop();sv();paint(cp)};
+function tg(){rd.draw=!rd.draw;$('#bd').className=rd.draw?'on':'';P.classList.toggle('dm',rd.draw)}
+function cl(){$('#rd').hidden=true;obs.disconnect();P.innerHTML='';rd.pdf.destroy()}
+function setZ(z){z=Math.min(4,Math.max(1,z));const r=z/Z;Z=z;build();wr.scrollLeft=ox*r-mx;wr.scrollTop=oy*r-my}
+function zb(f){mx=innerWidth/2;my=wr.clientHeight/2;ox=wr.scrollLeft+mx;oy=wr.scrollTop+my;setZ(Z*f)}
+const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+wr.addEventListener('touchstart',e=>{if(e.touches.length==2&&rd&&!rd.draw){pd=dist(e);pk=1;const r=wr.getBoundingClientRect();mx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left;my=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;ox=wr.scrollLeft+mx;oy=wr.scrollTop+my;P.style.transformOrigin=ox+'px '+(oy-8)+'px'}},{passive:true});
+wr.addEventListener('touchmove',e=>{if(pd&&e.touches.length==2){pk=Math.min(4/Z,Math.max(1/Z,dist(e)/pd));P.style.transform=`scale(${pk})`}},{passive:true});
+wr.addEventListener('touchend',e=>{if(pd&&e.touches.length<2){pd=0;P.style.transform='';setZ(Z*pk)}});
+wr.addEventListener('scroll',()=>{if(!rd)return;cp=Math.min(rd.pdf.numPages,Math.max(1,Math.floor((wr.scrollTop+wr.clientHeight/3)/(ph()+10))+1));$('#pn').textContent=cp+' / '+rd.pdf.numPages;L['p'+rd.id]=cp});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+R();
+</script></body></html>
