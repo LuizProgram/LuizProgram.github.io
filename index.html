@@ -1,0 +1,70 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Leitura">
+<link rel="manifest" href="manifest.json"><title>Leitura</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--c:#2f5d62;--bg:#fbfbf8;--t:#1b1f1e;--s:#eeeee8}
+@media(prefers-color-scheme:dark){:root{--bg:#101312;--t:#eef0ee;--s:#1d2220}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--t);padding:env(safe-area-inset-top) 16px calc(76px + env(safe-area-inset-bottom))}
+h2{font:700 28px/1.1 Georgia,serif;margin:18px 0 8px}.card{background:var(--s);border-radius:14px;padding:14px;margin:10px 0}
+.bar{height:8px;background:var(--bg);border-radius:4px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+.big{font:700 64px/1 Georgia,serif;text-align:center;margin:22px 0;font-variant-numeric:tabular-nums}
+button,input{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #8884;background:var(--bg);color:var(--t);margin:3px 0}
+input{width:100%}.btn{width:100%;background:var(--c);color:#fff;border:0;padding:15px;font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--s);padding-bottom:env(safe-area-inset-bottom)}
+nav b{flex:1;text-align:center;padding:14px 0;font-size:14px;font-weight:500}nav b.on{color:var(--c);font-weight:700}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #8883}
+#rd{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;flex-direction:column}#rd[hidden]{display:none}
+.tb{display:flex;gap:2px;align-items:center;padding:env(safe-area-inset-top) 6px 4px;background:var(--s)}.tb button{padding:7px 9px;margin:0}.tb .on{background:var(--c);color:#fff}
+#wr{flex:1;overflow:auto;position:relative}#wr canvas{display:block}#ac{position:absolute;top:0;left:0}
+</style></head><body>
+<div id=v></div>
+<nav><b data-t=hoje>Hoje</b><b data-t=livros>Livros</b><b data-t=stats>Stats</b><b data-t=cfg>Ajustes</b></nav>
+<div id=rd hidden><div class=tb><button onclick=cl()>✕</button><button id=bd onclick=tg()>✏️ Desenhar</button><button data-k=pen onclick="tl('pen')">Caneta</button><button data-k=hl onclick="tl('hl')">Marca-texto</button><button data-k=er onclick="tl('er')">Borracha</button><button onclick=und()>↩</button><span id=pn style="margin-left:auto"></span><button onclick="go(-1)">‹</button><button onclick="go(1)">›</button></div><div id=wr><canvas id=pc></canvas><canvas id=ac></canvas></div></div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=s=>document.querySelector(s),L=localStorage,esc=s=>String(s).replace(/[<>&"]/g,c=>'&#'+c.charCodeAt()+';');
+let S=JSON.parse(L.rt||'{"books":[],"ses":[],"goal":12,"color":"#2f5d62"}'),tab='hoje',AC;
+const save=()=>L.rt=JSON.stringify(S);
+const day=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const days=()=>[...new Set(S.ses.map(s=>s.d))];
+const LAD=[[3,5],[7,7],[10,10],[14,15],[21,20],[28,30],[42,45]];
+const gmin=()=>{const n=days().includes(day())?days().length:days().length+1;return(LAD.find(x=>n<=x[0])||[0,60])[1]};
+const streak=()=>{const D=new Set(days());let d=new Date(),n=0;if(!D.has(day(d)))d.setDate(d.getDate()-1);while(D.has(day(d))){n++;d.setDate(d.getDate()-1)}return n};
+const cur=()=>S.books.find(b=>b.id==S.cur)||S.books[0],pct=b=>Math.round(100*b.page/b.pages);
+const sum=(a,k)=>a.reduce((x,s)=>x+s[k],0),mm=s=>String(s/60|0).padStart(2,0)+':'+String(s%60).padStart(2,0);
+const db=new Promise(r=>{const q=indexedDB.open('rt',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>r(q.result)});
+const idb=async(m,k,v)=>{const d=await db;return new Promise(r=>{const o=d.transaction('p',m=='get'?'readonly':'readwrite').objectStore('p');const q=m=='get'?o.get(k):o.put(v,k);q.onsuccess=()=>r(q.result)})};
+const V={
+hoje(){const b=cur(),g=gmin();return`<h2>🔥 ${streak()} dias seguidos</h2><p>Meta de hoje: <b>${g} min</b></p>${b?`<div class=card><b>${esc(b.title)}</b><div class=bar><i style="width:${pct(b)}%"></i></div>${pct(b)}% · página ${b.page} de ${b.pages}</div>`:'<p>Adicione um livro na aba Livros.</p>'}<div id=tm class=big>${mm(g*60)}</div><button class=btn onclick="${+L.ts?'stop()':'start()'}">${+L.ts?'Finalizar leitura':'Começar a ler'}</button>`},
+livros(){return`<h2>Livros</h2>${S.books.map(b=>`<div class=card><b>${esc(b.title)}</b> · ${pct(b)}%<div class=bar><i style="width:${pct(b)}%"></i></div><button onclick="S.cur=${b.id};save();R()">${cur()&&cur().id==b.id?'✔ lendo agora':'Ler este'}</button> ${b.pdf?`<button onclick="openPdf(${b.id})">📄 Abrir PDF</button>`:''} <button onclick="del(${b.id})">Remover</button></div>`).join('')}<div class=card><input id=nt placeholder="Título"><input id=np type=number placeholder="Total de páginas (vazio = pegar do PDF)"><input id=nf type=file accept=application/pdf><button class=btn onclick=add()>Adicionar livro</button></div>`},
+stats(){const w=S.ses.filter(s=>(new Date()-new Date(s.d))/864e5<7),tm=sum(S.ses,'m'),tp=sum(S.ses,'p'),wd=[0,0,0,0,0,0,0],N=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];S.ses.forEach(s=>wd[new Date(s.d+'T12:00').getDay()]+=s.m);const fin=S.books.filter(b=>b.page>=b.pages).length,R2=(a,b)=>`<div class=row><span>${a}</span><b>${b}</b></div>`;
+return`<h2>Estatísticas</h2><div class=card>${R2('Sequência atual',streak()+' dias')}${R2('Páginas na semana',sum(w,'p'))}${R2('Tempo na semana',sum(w,'m')+' min')}${R2('Média por dia lido',days().length?Math.round(tm/days().length)+' min':'–')}${R2('Velocidade',tm?Math.round(tp/(tm/60))+' pág/h':'–')}${R2('Dia mais lido',tm?N[wd.indexOf(Math.max(...wd))]:'–')}${R2('Tempo total',(tm/60).toFixed(1)+' h')}${R2('Livros terminados',fin+' de '+S.goal+' (meta)')}</div><div class=bar><i style="width:${Math.min(100,100*fin/S.goal)}%"></i></div>`},
+cfg(){return`<h2>Ajustes</h2><div class=card>Cor do app<input type=color value=${S.color} onchange="S.color=this.value;save();R()">Meta de livros no ano<input type=number value=${S.goal} onchange="S.goal=+this.value||1;save()"><button onclick=exp()>Exportar backup (JSON)</button></div><p><small>Lembrete diário: use por enquanto o app Atalhos/Relógio do iPhone. Notificações push exigem um servidor e ainda não foram implementadas.</small></p>`}};
+function R(){document.documentElement.style.setProperty('--c',S.color);$('#v').innerHTML=V[tab]();document.querySelectorAll('nav b').forEach(b=>b.className=b.dataset.t==tab?'on':'')}
+document.querySelectorAll('nav b').forEach(b=>b.onclick=()=>{tab=b.dataset.t;R()});
+function start(){AC=new(window.AudioContext||webkitAudioContext)();AC.resume();L.ts=Date.now();L.bp='';R()}
+function stop(){const m=Math.max(1,Math.round((Date.now()-L.ts)/6e4)),b=cur(),p=Math.max(0,+prompt('Quantas páginas você leu? ('+m+' min)','0')||0);S.ses.push({d:day(),m,p,b:b&&b.id});if(b)b.page=Math.min(b.pages,b.page+p);L.ts='';save();R()}
+function beep(){try{const o=AC.createOscillator();o.connect(AC.destination);o.frequency.value=880;o.start();setTimeout(()=>o.stop(),1500)}catch(e){}navigator.vibrate&&navigator.vibrate(500)}
+setInterval(()=>{const e=$('#tm');if(!e||!+L.ts)return;const s=(Date.now()-L.ts)/1e3|0,g=gmin()*60;e.textContent=s<g?mm(g-s):'+'+mm(s-g);if(s>=g&&!L.bp){L.bp=1;beep()}},500);
+async function add(){const f=$('#nf').files[0],id=Date.now();let n=+$('#np').value;if(!$('#nt').value)return alert('Informe o título');if(f){const buf=await f.arrayBuffer();await idb('put',id,buf);if(!n)n=(await pdfjsLib.getDocument({data:buf.slice(0)}).promise).numPages}if(!n)return alert('Informe o total de páginas');S.books.push({id,title:$('#nt').value,pages:n,page:0,pdf:!!f});S.cur=S.cur||id;save();R()}
+function del(id){if(confirm('Remover livro?')){S.books=S.books.filter(b=>b.id!=id);save();R()}}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)]));a.download='leitura-backup.json';a.click()}
+let rd,st=null;const ac=$('#ac'),pc=$('#pc');
+async function openPdf(id){const b=S.books.find(x=>x.id==id);rd={id,pg:Math.max(1,b.page),n:b.pages,pdf:await pdfjsLib.getDocument({data:await idb('get',id)}).promise,tool:'pen',draw:false,a:JSON.parse(L['a'+id]||'{}')};$('#rd').hidden=false;tl('pen');pg()}
+const cl=()=>$('#rd').hidden=true,A=()=>rd.a[rd.pg]||(rd.a[rd.pg]=[]);
+function tl(t){rd.tool=t;document.querySelectorAll('.tb [data-k]').forEach(b=>b.className=b.dataset.k==t?'on':'')}
+function tg(){rd.draw=!rd.draw;$('#bd').className=rd.draw?'on':'';$('#bd').textContent=rd.draw?'✋ Rolar':'✏️ Desenhar';ac.style.touchAction=rd.draw?'none':'auto'}
+function go(d){rd.pg=Math.min(rd.pdf.numPages,Math.max(1,rd.pg+d));pg()}
+async function pg(){const p=await rd.pdf.getPage(rd.pg),d=devicePixelRatio,w=innerWidth,v=p.getViewport({scale:w*d/p.getViewport({scale:1}).width});for(const c of[pc,ac]){c.width=v.width;c.height=v.height;c.style.width=w+'px';c.style.height=v.height/d+'px'}await p.render({canvasContext:pc.getContext('2d'),viewport:v}).promise;$('#pn').textContent=rd.pg+'/'+rd.pdf.numPages;paint()}
+function paint(){const x=ac.getContext('2d'),W=ac.width;x.clearRect(0,0,W,ac.height);x.lineCap=x.lineJoin='round';for(const s of A()){x.beginPath();x.lineWidth=s.t=='hl'?W*.022:W*.003;x.strokeStyle=s.t=='hl'?'rgba(255,225,0,.4)':'#1a5cff';s.p.forEach((q,i)=>i?x.lineTo(q[0]*W,q[1]*W*ac.height/W):x.moveTo(q[0]*W,q[1]*ac.height));x.stroke()}}
+const pt=e=>{const r=ac.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+function er(e){const[x,y]=pt(e);rd.a[rd.pg]=A().filter(s=>!s.p.some(q=>Math.hypot(q[0]-x,q[1]-y)<.025));paint()}
+ac.onpointerdown=e=>{if(!rd||!rd.draw)return;ac.setPointerCapture(e.pointerId);if(rd.tool=='er')return er(e);st={t:rd.tool,p:[pt(e)]};A().push(st)};
+ac.onpointermove=e=>{if(!rd||!rd.draw)return;if(rd.tool=='er'){if(e.buttons)er(e)}else if(st){st.p.push(pt(e));paint()}};
+ac.onpointerup=()=>{st=null;if(rd)L['a'+rd.id]=JSON.stringify(rd.a)};
+function und(){A().pop();L['a'+rd.id]=JSON.stringify(rd.a);paint()}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+R();
+</script></body></html>
