@@ -49,6 +49,8 @@ nav b{flex:1;text-align:center;padding:11px 0;font-size:13px;font-weight:600;col
 .b7{display:flex;gap:6px;margin-top:12px}.b7>span{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}.b7 .bw{height:90px;width:100%;display:flex;align-items:flex-end}.b7 i{display:block;width:100%;background:var(--c);border-radius:6px;min-height:3px}.b7 b{font-size:13px}.b7 small{font-size:10px;line-height:1.2}
 .hm{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}.hm i{aspect-ratio:1;background:var(--c);border-radius:6px}
 .bt{display:inline-block;padding:11px 14px;border-radius:14px;background:var(--bg);margin:3px 3px 3px 0}
+#fs{place-items:start center;padding-top:9vh;overflow:auto}
+.mk span{pointer-events:auto}
 </style></head><body>
 <div id=v></div>
 <nav><b data-t=hoje>Hoje</b><b data-t=livros>Livros</b><b data-t=stats>Stats</b><b data-t=cfg>Ajustes</b></nav>
@@ -56,7 +58,7 @@ nav b{flex:1;text-align:center;padding:11px 0;font-size:13px;font-weight:600;col
 <div class=tb><button onclick=cl()>✕</button><button onclick=mark()>🔖</button><button id=bd onclick=tg()>✏️</button><button data-k=pen onclick="tl('pen')">🖊</button><button data-k=hl onclick="tl('hl')">🖍</button><button data-k=er onclick="tl('er')">🧽</button><button id=cb onclick=cc()>●</button><button onclick=und()>↩</button><button onclick=rt()>Aa</button><button onclick="zb(.8)">−</button><button onclick="zb(1.25)">+</button></div></div>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const VER='2026-12-23 · v6',$=s=>document.querySelector(s),L=localStorage,esc=s=>String(s).replace(/[<>&"]/g,c=>'&#'+c.charCodeAt()+';');
+const VER='2026-12-23 · v7',$=s=>document.querySelector(s),L=localStorage,esc=s=>String(s).replace(/[<>&"]/g,c=>'&#'+c.charCodeAt()+';');
 let S=JSON.parse(L.rt||'{"books":[],"ses":[],"goal":12,"color":"#4f46e5"}'),tab='hoje',AC;
 const save=()=>L.rt=JSON.stringify(S);
 const day=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -98,8 +100,10 @@ function R(){document.documentElement.style.setProperty('--c',S.color);if(S.th)d
 document.querySelectorAll('nav b').forEach(b=>b.onclick=()=>{tab=b.dataset.t;R()});
 function start(){wake(true);AC=new(window.AudioContext||webkitAudioContext)();AC.resume();L.ts=Date.now();L.tg=S.tm||gmin();L.sp=(cur()||{page:0}).page;L.bp='';R()}
 const setM=x=>{S.tm=Math.min(180,Math.max(1,x));save();R()};
-function stop(){alarm(false);if($('#fs'))return;const m=Math.max(1,Math.round((Date.now()-L.ts)/6e4)),b=cur(),sp=+L.sp||0,e=b?((b.mk&&b.mk.n)||+L['p'+b.id]||sp):0,d=document.createElement('div');d.id='fs';d.innerHTML='<div><h2>Finalizar leitura</h2><p>'+m+' min lidos'+(b?' · começou na pág. '+sp:'')+'</p>'+(b?'<small>Em que página você parou?</small><input id=fp type=number inputmode=numeric value="'+e+'" oninput="$(\'#fq\').textContent=\'= \'+Math.max(0,this.value-'+sp+')+\' páginas lidas\'"><small id=fq>= '+Math.max(0,e-sp)+' páginas lidas</small>':'')+'<button class=btn style="margin-top:12px" onclick="fin('+m+')">Salvar e finalizar</button><button class=btn style="background:var(--bg);color:var(--t);margin-top:8px" onclick="$(\'#fs\').remove()">Continuar lendo</button></div>';document.body.append(d)}
-function fin(m){const b=cur(),sp=+L.sp||0,i=$('#fp'),q=b?Math.min(b.pages,Math.max(0,+i.value||0)):0,p=b?Math.max(0,q-sp):0;S.ses.push({d:day(),m,p,b:b&&b.id});if(b){b.page=Math.max(b.page,q);if(b.page>=b.pages&&!b.fin){b.fin=day();S.cur=(S.books.find(x=>x.page<x.pages)||b).id}}L.ts='';wake(false);$('#fs').remove();save();R()}
+function stop(){alarm(false);if($('#fs'))return;const m=Math.max(1,Math.round((Date.now()-L.ts)/6e4)),b=cur(),sp=+L.sp||0,c=b?[b.mk&&b.mk.n,+L['p'+b.id]].find(x=>x>sp):0,d=document.createElement('div');d.id='fs';
+d.innerHTML='<div><h2>Finalizar leitura</h2><p>'+m+' min lidos'+(b?' · começou na pág. '+sp:'')+'</p>'+(b?'<small>Parei na página</small><input id=fp type=text inputmode=numeric pattern="[0-9]*" placeholder="ex.: '+(sp+10)+'" value="'+(c||'')+'" onfocus="this.select()" oninput="syn(0,'+sp+')"><small>ou: páginas lidas</small><input id=fr type=text inputmode=numeric pattern="[0-9]*" placeholder="ex.: 10" value="'+(c?c-sp:'')+'" onfocus="this.select()" oninput="syn(1,'+sp+')">':'')+'<button class=btn style="margin-top:12px" onclick="fin('+m+')">Salvar e finalizar</button><button class=btn style="background:var(--bg);color:var(--t);margin-top:8px" onclick="$(\'#fs\').remove()">Continuar lendo</button></div>';document.body.append(d)}
+const syn=(w,sp)=>{const a=$('#fp'),r=$('#fr');if(w)a.value=r.value===''?'':sp+(+r.value||0);else r.value=a.value===''?'':Math.max(0,(+a.value||0)-sp)};
+function fin(m){const b=cur(),sp=+L.sp||0,a=$('#fp'),r=$('#fr'),q=b?Math.min(b.pages,Math.max(0,a.value!==''?+a.value||0:r.value!==''?sp+(+r.value||0):sp)):0,p=b?Math.max(0,q-sp):0;S.ses.push({d:day(),m,p,b:b&&b.id});if(b){b.page=Math.max(b.page,q);if(b.page>=b.pages&&!b.fin){b.fin=day();S.cur=(S.books.find(x=>x.page<x.pages)||b).id}}L.ts='';wake(false);$('#fs').remove();save();R()}
 function beep(){try{AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.value=.5;o.start();o.stop(AC.currentTime+.6)}catch(e){}navigator.vibrate&&navigator.vibrate([300,100,300])}
 let AL;function alarm(on){clearInterval(AL);const o=$('#al');o&&o.remove();if(!on)return;beep();AL=setInterval(beep,1600);const d=document.createElement('div');d.id='al';d.innerHTML='<div><h2>⏰ Tempo!</h2><p>Você completou '+L.tg+' min de leitura.</p><button class=btn onclick="alarm(false)">Parar alarme e continuar</button><button class=btn style="background:var(--bg);color:var(--t);margin-top:8px" onclick="L.tg=+L.tg+5;L.bp=\'\';alarm(false)">Mais 5 minutos</button><button class=btn style="background:var(--bg);color:var(--t);margin-top:8px" onclick="stop()">Finalizar leitura</button></div>';document.body.append(d)}
 setInterval(()=>{if(!+L.ts)return;const s=(Date.now()-L.ts)/1e3|0,g=(+L.tg||S.tm||gmin())*60,e=$('#tm');if(e){e.textContent=s<g?mm(g-s):'+'+mm(s-g);$('#rg').style.strokeDashoffset=565.5*(1-Math.min(1,s/g))}if(s>=g&&!L.bp){L.bp=1;alarm(true)}},500);
@@ -138,8 +142,9 @@ const RT=['','sepia','escuro','noite'],rt=()=>{S.rt=RT[(RT.indexOf(S.rt||'')+1)%
 let WL;const wake=async on=>{try{if(on)WL=await navigator.wakeLock.request('screen');else{WL&&WL.release();WL=null}}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(+L.ts||!$('#rd').hidden))wake(true)});
 const mpos=()=>{const H=ph()+10,t=wr.scrollTop+wr.clientHeight/3,n=Math.min(rd.pdf.numPages,Math.max(1,Math.floor(t/H)+1));return{n,y:Math.min(1,Math.max(0,(t-(n-1)*H)/ph()))}},bk=()=>S.books.find(x=>x.id==rd.id);
-function pm(n){const m=bk()&&bk().mk,d=pgEl(n);if(m&&m.n==n&&d){const e=document.createElement('div');e.className='mk';e.style.top=m.y*100+'%';e.innerHTML='<span>🔖 parei aqui</span>';d.append(e)}}
-function mark(){const b=bk();b.mk=mpos();save();document.querySelectorAll('.mk').forEach(x=>x.remove());pm(b.mk.n);toast('🔖 Marcado na pág. '+b.mk.n)}
+function pm(n){const m=bk()&&bk().mk,d=pgEl(n);if(m&&m.n==n&&d){const e=document.createElement('div');e.className='mk';e.style.top=m.y*100+'%';e.innerHTML='<span onclick="unmark()">🔖 parei aqui ✕</span>';d.append(e)}}
+function unmark(){const b=bk();delete b.mk;save();document.querySelectorAll('.mk').forEach(x=>x.remove());toast('Marcador removido')}
+function mark(){const b=bk(),e=document.querySelector('.mk');if(e){const r=e.getBoundingClientRect(),w=wr.getBoundingClientRect();if(r.bottom>w.top&&r.top<w.bottom)return unmark()}b.mk=mpos();save();document.querySelectorAll('.mk').forEach(x=>x.remove());pm(b.mk.n);toast('🔖 Marcado na pág. '+b.mk.n)}
 function autom(){const b=bk(),p=mpos(),m=b&&b.mk;if(b&&(!m||p.n>m.n||(p.n==m.n&&p.y>m.y))){b.mk=p;save()}}
 function tg(){rd.draw=!rd.draw;$('#bd').className=rd.draw?'on':'';P.classList.toggle('dm',rd.draw)}
 function cl(){wake(false);autom();rd.cl=1;$('#rd').hidden=true;obs.disconnect();P.innerHTML='';rd.pdf.destroy()}
