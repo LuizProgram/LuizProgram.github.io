@@ -55,8 +55,8 @@ h2{font:700 28px/1.15 -apple-system,system-ui,sans-serif;margin:4px 0 14px;lette
 
 /* Cards & Controls */
 .card{background:var(--s);border:1px solid var(--bd);border-radius:22px;padding:15px;margin:12px 0;display:flex;gap:14px;align-items:center}
-.card.col{display:block}
-.cv{flex:none;width:58px;height:82px;border-radius:8px 12px 12px 8px;color:#fff;font:700 26px ui-serif,Georgia,serif;display:grid;place-items:center;box-shadow:inset 4px 0 0 #0004,0 6px 16px #0005}
+.cv{flex:none;width:58px;height:82px;border-radius:8px 12px 12px 8px;color:#fff;font:700 26px ui-serif,Georgia,serif;display:grid;place-items:center;box-shadow:inset 4px 0 0 #0004,0 6px 16px #0005;overflow:hidden;position:relative}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
 .fl{flex:1;min-width:0}
 .bar{height:7px;background:var(--s2);border-radius:99px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:99px}
 button,input,select,textarea{font:inherit;padding:10px 13px;border-radius:14px;border:1px solid var(--bd);background:var(--s2);color:var(--t);margin:3px 3px 3px 0}
@@ -64,6 +64,7 @@ input,select,textarea{width:100%;margin:5px 0;background:var(--bg)}
 textarea{min-height:80px;resize:vertical}
 .btn{width:100%;background:var(--c);color:var(--c-ink);border:0;padding:15px;font-weight:800;font-size:16px;border-radius:16px;margin:4px 0 0}
 .btn.sec{background:var(--s2);color:var(--t);border:1px solid var(--bd);font-weight:700}
+.btn.danger{background:rgba(239,68,68,.14);color:#f87171;border:1px solid rgba(239,68,68,.35);font-weight:700}
 .row2{display:flex;gap:8px;margin-top:8px}.row2 .btn{flex:1;margin:0}
 .ch{display:flex;gap:6px;justify-content:center;margin:10px 0;flex-wrap:wrap}.ch button{margin:0;padding:8px 12px;border-radius:12px;background:var(--s2)}.ch .on{background:var(--c);color:var(--c-ink);border-color:transparent;font-weight:700}
 .st{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0}.st b{font:700 18px -apple-system,system-ui,sans-serif}.st button{background:var(--s2);margin:0;padding:7px 14px}
@@ -77,10 +78,13 @@ textarea{min-height:80px;resize:vertical}
 .shelf-box{background:linear-gradient(180deg,color-mix(in srgb,var(--s) 70%,transparent),var(--s));border:1px solid var(--bd);border-radius:18px;padding:14px 12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .shelf-row{display:flex;gap:12px;align-items:flex-end;min-height:142px;padding-bottom:10px}
 .shelf-plank{height:10px;margin:0 -12px;background:linear-gradient(180deg,var(--sh),#120e0a);border-radius:0 0 18px 18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08)}
-.bk-slot{flex:0 0 92px;height:132px;border-radius:7px 10px 10px 7px;padding:9px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;cursor:pointer;position:relative;box-shadow:inset 4px 0 0 #0004,0 8px 16px #0006}
-.bk-slot .tt{font:700 12px/1.2 ui-serif,Georgia,serif;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.bk-slot .pc{font-size:10px;background:#0007;padding:2px 6px;border-radius:99px;align-self:flex-start;font-weight:700}
-.bk-slot .nt{position:absolute;top:6px;right:6px;font-size:10px;background:#0008;padding:2px 5px;border-radius:6px}
+.bk-slot{flex:0 0 92px;height:132px;border-radius:7px 10px 10px 7px;padding:9px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;cursor:pointer;position:relative;overflow:hidden;box-shadow:inset 4px 0 0 #0004,0 8px 16px #0006}
+.bk-slot img.cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.bk-slot::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0003 0%,#000a 100%);z-index:1}
+.bk-slot .tt,.bk-slot .pc,.bk-slot .nt{position:relative;z-index:2}
+.bk-slot .tt{font:700 12px/1.2 ui-serif,Georgia,serif;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 4px #000}
+.bk-slot .pc{font-size:10px;background:#0009;padding:2px 6px;border-radius:99px;align-self:flex-start;font-weight:700}
+.bk-slot .nt{position:absolute;top:6px;right:6px;font-size:10px;background:#000a;padding:2px 5px;border-radius:6px}
 .bk-add{flex:0 0 92px;height:132px;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--c) 55%,transparent);background:var(--c-soft);color:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:700;text-align:center;cursor:pointer;padding:6px}
 .bk-add .pl{width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--c-ink);display:grid;place-items:center;font-size:20px;line-height:1}
 
@@ -144,13 +148,13 @@ const APP_NAME='App de Leitura JR';
 const APP_ICON='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#1b1510"/><rect x="34" y="42" width="112" height="92" rx="18" fill="#65c485"/><path d="M146 62h12a16 16 0 0 1 0 32h-12" fill="none" stroke="#65c485" stroke-width="10" stroke-linecap="round"/><path d="M90 58v62M60 66c12-4 22 0 30 8 8-8 18-12 30-8v44c-12-4-22 0-30 8-8-8-18-12-30-8z" fill="#14110d"/></svg>');
 (()=>{const add=(rel,sz)=>{const l=document.createElement('link');l.rel=rel;if(sz)l.sizes=sz;l.href=APP_ICON;document.head.append(l)};add('icon');add('apple-touch-icon','180x180')})();
 
-const VER='1.3.0';
-const VER_AT='25/12/2026 às 12:06';
+const VER='1.4.0';
+const VER_AT='25/12/2026 às 12:22';
 const NOTES=[
   'Agora pode pausar o timer e voltar no botão ✕ (e no PDF sem perder páginas).',
-  'Layout atualizado estilo prateleira com notas privadas por página.',
-  '5 cores no app (Matcha, Dourado, Rosa, Oceano, Lavanda) e foguinho em destaque.',
-  'Lembrete diário nos Ajustes com alarme (.ics) pro Calendário do iPhone.'
+  'Novo botão Descartar sessão para cancelar leitura sem salvar.',
+  'Capas automáticas do PDF (offline) ou busca de capa na Biblioteca.',
+  'Pop-up aparece só 1x após atualizar e checagem na 1ª abertura do dia.'
 ];
 const PALETTES=[
   {id:'matcha',n:'Matcha',c:'#65c485',s:'rgba(101,196,133,.16)',i:'#0b1a10'},
@@ -174,6 +178,7 @@ const cur=()=>S.books.find(b=>b.id==S.cur)||S.books.find(b=>b.st=='reading')||S.
 const pct=b=>Math.min(100,Math.round(100*(b.page||0)/(b.pages||1)));
 const sum=(a,k)=>a.reduce((x,s)=>x+(s[k]||0),0),mm=s=>String(s/60|0).padStart(2,0)+':'+String(s%60).padStart(2,0);
 const cv=b=>{let h=0;for(const c of b.title)h=(h*31+c.charCodeAt())%360;return`linear-gradient(145deg,hsl(${h} 36% 38%),hsl(${(h+36)%360} 36% 22%))`};
+const cvHtml=b=>b.cover?`<img src="${esc(b.cover)}" alt="">`:esc(b.title[0]);
 const back=n=>{const d=new Date();d.setDate(d.getDate()-6+n);return d};
 const db=new Promise(r=>{const q=indexedDB.open('rt',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>r(q.result)});
 const idb=async(m,k,v)=>{const d=await db;return new Promise(r=>{const o=d.transaction('p',m=='get'?'readonly':'readwrite').objectStore('p');const q=m=='get'?o.get(k):o.put(v,k);q.onsuccess=()=>r(q.result)})};
@@ -190,6 +195,37 @@ const applyTheme=()=>{
 };
 const brandBar=()=>`<div class=brand><img src="${APP_ICON}" alt=""><span>${APP_NAME}</span></div>`;
 
+/* Renderizar capa da 1ª página do PDF (100% offline) */
+async function pdfCoverDataUrl(buf){
+  try{
+    const pdf=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;
+    const page=await pdf.getPage(1);
+    const vp=page.getViewport({scale:.38});
+    const c=document.createElement('canvas');
+    c.width=Math.max(1,vp.width|0);c.height=Math.max(1,vp.height|0);
+    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    return c.toDataURL('image/jpeg',.72);
+  }catch(e){return''}
+}
+
+/* Buscar capa online (opcional, sem quebrar offline) */
+async function fetchCoverOnline(id){
+  const b=S.books.find(x=>x.id==id);if(!b)return;
+  toast('Buscando capa…');
+  try{
+    const q=encodeURIComponent(b.title);
+    const r=await fetch(`https://openlibrary.org/search.json?q=${q}&limit=1`);
+    const j=await r.json();
+    const doc=j.docs&&j.docs[0];
+    const url=doc&&doc.cover_i?`https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`:'';
+    if(!url)return toast('Capa não encontrada');
+    const img=await fetch(url);if(!img.ok)return toast('Sem acesso à capa');
+    const blob=await img.blob();
+    const dataUrl=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(blob)});
+    b.cover=dataUrl;save();R();openBookModal(id);toast('Capa aplicada!');
+  }catch(e){toast('Sem conexão para buscar capa')}
+}
+
 const V={
 hoje(){
   const b=cur(),g=gmin(),run=+L.ts,paused=isPaused(),m=run?(+L.tg||S.tm||g):(S.tm||g),D=new Set(days()),td=S.ses.filter(s=>s.d==day()),st=streak(),readToday=D.has(day());
@@ -204,10 +240,10 @@ hoje(){
   <div class=panel>
     <div class=hero><svg viewBox="0 0 200 200"><circle class=tr cx=100 cy=100 r=90 /><circle id=rg class=pr cx=100 cy=100 r=90 stroke-dasharray=565.5 stroke-dashoffset=565.5 /></svg><div class=ctr><div id=tm>${mm(m*60)}</div><small id=tmsub>${run?(paused?'pausado · pág. '+(+L.sp||0):'começou na pág. '+(+L.sp||0)):'foco de leitura'}</small></div></div>
     ${run?'':`<div class=ch>${[10,15,20,30,45,60].map(x=>`<button class="${x==m?'on':''}" onclick="setM(${x})">${x}</button>`).join('')}</div><div class=st><button onclick="setM(${m-5})">−5</button><b>${m} min</b><button onclick="setM(${m+5})">+5</button></div><small class=sg>Sugestão progressiva: ${g} min${g!=m?` · <u onclick="setM(${g})">usar</u>`:''}</small>`}
-    ${run?`<div class=row2><button class="btn sec" onclick="togglePause()">${paused?'▶ Retomar':'⏸ Pausar'}</button><button class=btn onclick="stop()">Finalizar leitura</button></div>`:`<button class=btn onclick="start()">Começar sessão de leitura</button>`}
+    ${run?`<div class=row2><button class="btn sec" onclick="togglePause()">${paused?'▶ Retomar':'⏸ Pausar'}</button><button class=btn onclick="stop()">Finalizar leitura</button></div><button class="btn danger" style="margin-top:8px" onclick="discardSession()">🗑 Descartar sessão</button>`:`<button class=btn onclick="start()">Começar sessão de leitura</button>`}
     <small class=sg>Hoje: ${sum(td,'m')} min · ${sum(td,'p')} páginas lidas</small>
   </div>
-  ${b?`<div class=card onclick="openBookModal(${b.id})" style="cursor:pointer"><div class=cv style="background:${cv(b)}">${esc(b.title[0])}</div><div class=fl><b>${esc(b.title)}</b><div class=bar><i style="width:${pct(b)}%"></i></div><small>pág. ${b.page} de ${b.pages} · ${pct(b)}%${(b.notes||[]).length?' · '+(b.notes.length)+' nota(s)':''}</small></div></div>`:`<div class=card onclick="tab='livros';R()" style="cursor:pointer">Toque aqui para adicionar seu primeiro livro na estante.</div>`}`;
+  ${b?`<div class=card onclick="openBookModal(${b.id})" style="cursor:pointer"><div class=cv style="background:${cv(b)}">${cvHtml(b)}</div><div class=fl><b>${esc(b.title)}</b><div class=bar><i style="width:${pct(b)}%"></i></div><small>pág. ${b.page} de ${b.pages} · ${pct(b)}%${(b.notes||[]).length?' · '+(b.notes.length)+' nota(s)':''}</small></div></div>`:`<div class=card onclick="tab='livros';R()" style="cursor:pointer">Toque aqui para adicionar seu primeiro livro na estante.</div>`}`;
 },
 livros(){
   const flt=qLib.trim().toLowerCase();
@@ -222,7 +258,7 @@ livros(){
     return`<div class=shelf-hd><div><b>${g.t}</b><span>${items.length}</span></div>${g.add?`<button class=pill-btn style="padding:5px 11px;font-size:12px" onclick="openAddModal('${g.k}')">+ Adicionar</button>`:''}</div>
     <div class=shelf-box>
       <div class=shelf-row>
-        ${items.map(b=>`<div class=bk-slot style="background:${cv(b)}" onclick="openBookModal(${b.id})">${(b.notes||[]).length?`<span class=nt>📝${b.notes.length}</span>`:''}<div class=tt>${esc(b.title)}</div><span class=pc>${pct(b)}%</span></div>`).join('')}
+        ${items.map(b=>`<div class=bk-slot style="background:${cv(b)}" onclick="openBookModal(${b.id})">${b.cover?`<img class=cov src="${esc(b.cover)}" alt="">`:''}${(b.notes||[]).length?`<span class=nt>📝${b.notes.length}</span>`:''}<div class=tt>${esc(b.title)}</div><span class=pc>${pct(b)}%</span></div>`).join('')}
         ${g.add?`<div class=bk-add onclick="openAddModal('${g.k}')"><div class=pl>+</div>Adicionar<br>livro</div>`:(!items.length?'<small style="padding:40px 8px">Nenhum livro finalizado ainda.</small>':'')}
       </div>
       <div class=shelf-plank></div>
@@ -281,21 +317,26 @@ cfg(){
 function R(){applyTheme();$('#v').innerHTML=V[tab]();document.querySelectorAll('nav b').forEach(b=>b.className=b.dataset.t==tab?'on':'');syncPauseUi();if(tab=='cfg')svchk()}
 document.querySelectorAll('nav b').forEach(b=>b.onclick=()=>{tab=b.dataset.t;R()});
 
-/* Timer + Pausa */
+/* Timer + Pausa + Descartar */
 function start(){wake(true);AC=new(window.AudioContext||webkitAudioContext)();AC.resume();L.ts=Date.now();L.pt='0';L.pz='';L.tg=S.tm||gmin();L.sp=(cur()||{page:0}).page;L.bp='';R()}
 function togglePause(){if(!+L.ts)return;if(isPaused()){L.pt=String((+L.pt||0)+Math.max(0,Date.now()-(+L.pz||Date.now())));L.pz='';wake(true);toast('▶ Leitura retomada')}else{L.pz=String(Date.now());wake(false);toast('⏸ Leitura pausada')}syncPauseUi();if(tab=='hoje'&&!$('#fs'))R()}
+function discardSession(){
+  if(!+L.ts)return;
+  if(!confirm('Descartar esta sessão sem salvar minutos, páginas ou ofensiva?'))return;
+  alarm(false);L.ts='';L.pt='0';L.pz='';L.bp='';wake(false);$('#fs')&&$('#fs').remove();R();toast('Sessão descartada');
+}
 const setM=x=>{S.tm=Math.min(180,Math.max(1,x));save();R()};
 function stop(){
   alarm(false);if($('#fs'))return;
   if(isPaused()){L.pt=String((+L.pt||0)+Math.max(0,Date.now()-(+L.pz||Date.now())));L.pz=''}
   const active=activeMs(),m=Math.max(1,Math.round(active/6e4)),pMin=Math.round((+L.pt||0)/6e4);
   const b=cur(),sp=+L.sp||0,c=b?[b.mk&&b.mk.n,+L['p'+b.id]].find(x=>x>sp):0,d=document.createElement('div');d.id='fs';
-  d.innerHTML='<div><h2>Finalizar leitura</h2><p>'+m+' min ativos'+(pMin?' · '+pMin+' min pausados':'')+(b?' · começou na pág. '+sp:'')+'</p>'+(b?'<small>Parei na página</small><input id=fp type=text inputmode=numeric pattern="[0-9]*" value="'+(c||'')+'" onfocus="this.select()" oninput="syn(0,'+sp+')"><small>ou: páginas lidas</small><input id=fr type=text inputmode=numeric pattern="[0-9]*" value="'+(c?c-sp:'')+'" onfocus="this.select()" oninput="syn(1,'+sp+')">':'')+'<button class=btn style="margin-top:12px" onclick="fin('+m+')">Salvar e finalizar</button><button class="btn sec" style="margin-top:8px" onclick="$(\'#fs\').remove()">Continuar lendo</button></div>';document.body.append(d)
+  d.innerHTML='<div><h2>Finalizar leitura</h2><p>'+m+' min ativos'+(pMin?' · '+pMin+' min pausados':'')+(b?' · começou na pág. '+sp:'')+'</p>'+(b?'<small>Parei na página</small><input id=fp type=text inputmode=numeric pattern="[0-9]*" value="'+(c||'')+'" onfocus="this.select()" oninput="syn(0,'+sp+')"><small>ou: páginas lidas</small><input id=fr type=text inputmode=numeric pattern="[0-9]*" value="'+(c?c-sp:'')+'" onfocus="this.select()" oninput="syn(1,'+sp+')">':'')+'<button class=btn style="margin-top:12px" onclick="fin('+m+')">Salvar e finalizar</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">🗑 Descartar sessão</button><button class="btn sec" style="margin-top:8px" onclick="$(\'#fs\').remove()">Continuar lendo</button></div>';document.body.append(d)
 }
 const syn=(w,sp)=>{const a=$('#fp'),r=$('#fr');if(w)a.value=r.value===''?'':sp+(+r.value||0);else r.value=a.value===''?'':Math.max(0,(+a.value||0)-sp)};
 function fin(m){const b=cur(),sp=+L.sp||0,a=$('#fp'),r=$('#fr'),q=b?Math.min(b.pages,Math.max(0,a.value!==''?+a.value||0:r.value!==''?sp+(+r.value||0):sp)):0,p=b?Math.max(0,q-sp):0;S.ses.push({d:day(),m,p,b:b&&b.id});if(b){b.page=Math.max(b.page,q);if(b.page>=b.pages&&!b.fin){b.fin=day();b.st='done';S.cur=(S.books.find(x=>bStatus(x)=='reading')||S.books.find(x=>bStatus(x)=='next')||b).id}}L.ts='';L.pt='0';L.pz='';wake(false);$('#fs').remove();save();R()}
 function beep(){try{AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.value=.5;o.start();o.stop(AC.currentTime+.6)}catch(e){}navigator.vibrate&&navigator.vibrate([300,100,300])}
-let AL;function alarm(on){clearInterval(AL);const o=$('#al');o&&o.remove();if(!on)return;beep();AL=setInterval(beep,1600);const d=document.createElement('div');d.id='al';d.innerHTML='<div><h2>⏰ Tempo!</h2><p>Você completou '+L.tg+' min de leitura.</p><button class=btn onclick="alarm(false)">Parar alarme e continuar</button><button class="btn sec" style="margin-top:8px" onclick="L.tg=+L.tg+5;L.bp=\'\';alarm(false)">Mais 5 minutos</button><button class="btn sec" style="margin-top:8px" onclick="stop()">Finalizar leitura</button></div>';document.body.append(d)}
+let AL;function alarm(on){clearInterval(AL);const o=$('#al');o&&o.remove();if(!on)return;beep();AL=setInterval(beep,1600);const d=document.createElement('div');d.id='al';d.innerHTML='<div><h2>⏰ Tempo!</h2><p>Você completou '+L.tg+' min de leitura.</p><button class=btn onclick="alarm(false)">Parar alarme e continuar</button><button class="btn sec" style="margin-top:8px" onclick="L.tg=+L.tg+5;L.bp=\'\';alarm(false)">Mais 5 minutos</button><button class="btn sec" style="margin-top:8px" onclick="stop()">Finalizar leitura</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">🗑 Descartar sessão</button></div>';document.body.append(d)}
 setInterval(()=>{
   if(+L.ts){
     const s=activeMs()/1e3|0,g=(+L.tg||S.tm||gmin())*60,e=$('#tm'),sub=$('#tmsub');
@@ -318,7 +359,7 @@ function dlIcs(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='lembrete-leitura-jr.ics';a.click();
 }
 
-/* Modais: Adicionar livro & Detalhes + Notas Privadas */
+/* Modais: Adicionar livro & Detalhes + Capas + Notas Privadas */
 function openAddModal(st='reading'){
   if($('#am'))$('#am').remove();
   const d=document.createElement('div');d.id='am';
@@ -326,17 +367,26 @@ function openAddModal(st='reading'){
   <input id=nt placeholder="Título do livro">
   <input id=np type=number placeholder="Total de páginas (vazio = pegar do PDF)">
   <select id=ns><option value=reading${st=='reading'?' selected':''}>Lendo agora</option><option value=next${st=='next'?' selected':''}>A seguir</option><option value=done${st=='done'?' selected':''}>Finalizado</option></select>
-  <input id=nf type=file accept=application/pdf>
+  <small>PDF (gera capa da 1ª página offline)</small><input id=nf type=file accept=application/pdf>
+  <small>Ou imagem de capa (opcional)</small><input id=nc type=file accept=image/*>
   <button class=btn onclick="add()">Adicionar na estante</button></div>`;
   document.body.append(d);
 }
+async function fileToDataUrl(f){
+  return new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(f)});
+}
 async function add(){
-  const f=$('#nf').files[0],id=Date.now(),title=$('#nt').value.trim(),st=$('#ns').value;
-  let n=+$('#np').value;
+  const f=$('#nf').files[0],cf=$('#nc').files[0],id=Date.now(),title=$('#nt').value.trim(),st=$('#ns').value;
+  let n=+$('#np').value,cover='';
   if(!title)return alert('Informe o título');
-  if(f){const buf=await f.arrayBuffer();await idb('put',id,buf);if(!n)n=(await pdfjsLib.getDocument({data:buf.slice(0)}).promise).numPages}
+  if(cf)cover=await fileToDataUrl(cf);
+  if(f){
+    const buf=await f.arrayBuffer();await idb('put',id,buf);
+    if(!n)n=(await pdfjsLib.getDocument({data:buf.slice(0)}).promise).numPages;
+    if(!cover)cover=await pdfCoverDataUrl(buf);
+  }
   if(!n)return alert('Informe o total de páginas');
-  const b={id,title,pages:n,page:st=='done'?n:0,pdf:!!f,st,notes:[]};
+  const b={id,title,pages:n,page:st=='done'?n:0,pdf:!!f,st,notes:[],cover};
   if(st=='done')b.fin=day();
   S.books.push(b);if(st=='reading'||!S.cur)S.cur=id;
   save();$('#am').remove();R();toast('Livro adicionado!');
@@ -347,7 +397,7 @@ function openBookModal(id){
   const notes=b.notes||[];
   const d=document.createElement('div');d.id='bm';
   d.innerHTML=`<div>
-    <div class=toprow><h2 style="margin:0;font-size:22px">${esc(b.title)}</h2><button onclick="$('#bm').remove()" style="margin:0">✕</button></div>
+    <div class=toprow><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class=cv style="background:${cv(b)};width:44px;height:62px;font-size:20px">${cvHtml(b)}</div><h2 style="margin:0;font-size:20px">${esc(b.title)}</h2></div><button onclick="$('#bm').remove()" style="margin:0">✕</button></div>
     <div class=bar><i style="width:${pct(b)}%"></i></div>
     <small>Página ${b.page} de ${b.pages} · ${pct(b)}%</small>
     <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
@@ -360,6 +410,8 @@ function openBookModal(id){
     </div>
     <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
       <label class=bt>${b.np?'⚠️ Anexar PDF':'📎 Anexar PDF'}<input type=file accept=application/pdf hidden onchange="attach(${b.id},this);$('#bm').remove()"></label>
+      <label class=bt>🖼 Capa<input type=file accept=image/* hidden onchange="setCoverFile(${b.id},this)"></label>
+      <button onclick="fetchCoverOnline(${b.id})">🔎 Buscar capa</button>
       <button onclick="del(${b.id});$('#bm').remove()">🗑 Remover</button>
     </div>
     <hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">
@@ -369,6 +421,7 @@ function openBookModal(id){
   </div>`;
   document.body.append(d);
 }
+async function setCoverFile(id,inp){const f=inp.files[0];if(!f)return;const b=S.books.find(x=>x.id==id);if(!b)return;b.cover=await fileToDataUrl(f);save();R();openBookModal(id);toast('Capa atualizada')}
 function bStatusSet(id){const b=S.books.find(x=>x.id==id);if(b)b.st='reading'}
 function setBookSt(id,st){const b=S.books.find(x=>x.id==id);if(!b)return;b.st=st;if(st=='done'){b.page=b.pages;b.fin=b.fin||day()}if(st=='reading')S.cur=id;save();R();openBookModal(id)}
 function setBookPg(id,v){const b=S.books.find(x=>x.id==id);if(!b)return;b.page=Math.min(b.pages,Math.max(0,+v||0));if(b.page>=b.pages){b.st='done';b.fin=b.fin||day()}save();R();openBookModal(id)}
@@ -380,13 +433,13 @@ const nag=()=>S.ses.length&&Date.now()-(+L.lb||0)>2592e5?'<div class=warn-ban on
 navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(p=>L.pst=p?1:0).catch(()=>{});
 async function upd(){try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 async function svchk(){const e=$('#sv');if(!e)return;try{const t=await(await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const VER='([^']*)'/),v=m?m[1]:'?';e.innerHTML='Versão no servidor: <b>'+v+'</b>'+(v==VER?' ✔ igual a este aparelho':' ⚠️ diferente: toque em Atualizar app')}catch(x){e.textContent='Versão no servidor: sem conexão'}}
-async function attach(id,i){const f=i.files[0];if(!f)return;await idb('put',id,await f.arrayBuffer());const b=S.books.find(x=>x.id==id);b.pdf=true;delete b.np;save();R();toast('PDF anexado')}
-async function chk(){for(const b of S.books)if(b.pdf){if(await idb('get',b.id))delete b.np;else b.np=1}save();if(tab=='livros')R()}
+async function attach(id,i){const f=i.files[0];if(!f)return;const buf=await f.arrayBuffer();await idb('put',id,buf);const b=S.books.find(x=>x.id==id);b.pdf=true;delete b.np;if(!b.cover)b.cover=await pdfCoverDataUrl(buf);save();R();toast('PDF anexado')}
+async function chk(){for(const b of S.books){if(b.pdf){const buf=await idb('get',b.id);if(buf){delete b.np;if(!b.cover)b.cover=await pdfCoverDataUrl(buf)}else b.np=1}}save();if(tab=='livros')R()}
 function toast(t){const d=document.createElement('div');d.className='ts';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1800)}
 function del(id){if(confirm('Remover livro?')){S.books=S.books.filter(b=>b.id!=id);save();R()}}
 function exp(){const a=document.createElement('a');L.lb=Date.now();a.href=URL.createObjectURL(new Blob([JSON.stringify({S,ann:Object.fromEntries(Object.entries(L).filter(([k])=>/^a\d/.test(k)))})]));a.download='leitura-jr-backup.json';a.click()}
 
-/* Novidades & verificação diária */
+/* Novidades (1x por versão) & atualização na 1ª abertura do dia */
 function showWhatsNew(force=false){
   if(!force&&L.seenVer===VER)return;
   if($('#wn'))return;
@@ -395,14 +448,14 @@ function showWhatsNew(force=false){
   document.body.append(d);
 }
 async function autoDailyCheck(){
-  const now=new Date(),today=day(now),afterMorning=now.getHours()>=6;
-  if(!afterMorning||L.lastChk===today)return;
-  L.lastChk=today;
+  const today=day();
+  if(L.lastChk===today)return;
   try{
     const regs=await navigator.serviceWorker.getRegistrations();
     regs.forEach(r=>r.update().catch(()=>{}));
     const html=await(await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'})).text();
     const m=html.match(/const VER='([^']*)'/);
+    L.lastChk=today;
     if(m&&m[1]&&m[1]!==VER){for(const k of await caches.keys())await caches.delete(k);location.replace(location.pathname+'?v='+Date.now())}
   }catch(e){}
 }
