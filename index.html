@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Leitura">
-<link rel="manifest" href="manifest.json"><title>Leitura</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="App de Leitura JR">
+<link rel="manifest" href="manifest.json"><title>App de Leitura JR</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{
@@ -30,6 +30,8 @@ body{margin:0;font:15px/1.42 -apple-system,BlinkMacSystemFont,system-ui,sans-ser
 small{color:var(--m);font-size:13px}
 h2{font:700 28px/1.15 -apple-system,system-ui,sans-serif;margin:4px 0 14px;letter-spacing:-.4px}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--m);font-weight:700;margin-bottom:8px}
+.brand img{width:22px;height:22px;border-radius:7px;display:block}
 .pill-btn{background:var(--c-soft);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px;margin:0}
 
 /* Streak hero estilo Duolingo */
@@ -117,9 +119,11 @@ nav b.on{background:var(--c-soft);color:var(--c)}
 
 /* Modais */
 #al,#fs,#wn,#bm,#am{position:fixed;inset:0;z-index:20;background:#000c;display:grid;place-items:center;padding:18px;overflow:auto}
-#al>div,#fs>div,#wn>div,#bm>div,#am>div{background:var(--s);border:1px solid var(--bd);border-radius:26px;padding:22px;width:100%;max-width:440px}
+#al>div,#fs>div,#wn>div,#bm>div,#am>div{background:var(--s);border:1px solid var(--bd);border-radius:26px;padding:20px;width:100%;max-width:440px}
 #al>div,#fs>div,#wn>div{text-align:center}
-#wn ul{text-align:left;margin:12px 0 18px;padding-left:20px;line-height:1.55}
+#wn h2{font-size:22px;margin:0 0 4px}
+#wn ul{text-align:left;margin:10px 0 14px;padding-left:18px;font-size:13px;line-height:1.45;color:var(--t)}
+#wn li{margin-bottom:5px}
 .note-it{background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:8px 0;text-align:left}
 .note-it .nh{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--c);font-weight:700;margin-bottom:4px}
 .ts{position:fixed;top:calc(env(safe-area-inset-top) + 50px);left:50%;transform:translateX(-50%);background:#000e;color:#fff;padding:9px 15px;border-radius:14px;z-index:30;font-size:14px}
@@ -136,14 +140,17 @@ nav b.on{background:var(--c-soft);color:var(--c)}
 <div class=tb><button onclick=cl()>✕</button><button id=pb onclick=togglePause() title="Pausar/Retomar">⏸</button><button onclick=mark()>🔖</button><button id=bd onclick=tg()>✏️</button><button data-k=pen onclick="tl('pen')">🖊</button><button data-k=hl onclick="tl('hl')">🖍</button><button data-k=er onclick="tl('er')">🧽</button><button id=cb onclick=cc()>●</button><button onclick=und()>↩</button><button onclick=rt()>Aa</button><button onclick="zb(.8)">−</button><button onclick="zb(1.25)">+</button></div></div>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const VER='1.2.0';
-const VER_AT='25/12/2026 às 11:55';
+const APP_NAME='App de Leitura JR';
+const APP_ICON='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#1b1510"/><rect x="34" y="42" width="112" height="92" rx="18" fill="#65c485"/><path d="M146 62h12a16 16 0 0 1 0 32h-12" fill="none" stroke="#65c485" stroke-width="10" stroke-linecap="round"/><path d="M90 58v62M60 66c12-4 22 0 30 8 8-8 18-12 30-8v44c-12-4-22 0-30 8-8-8-18-12-30-8z" fill="#14110d"/></svg>');
+(()=>{const add=(rel,sz)=>{const l=document.createElement('link');l.rel=rel;if(sz)l.sizes=sz;l.href=APP_ICON;document.head.append(l)};add('icon');add('apple-touch-icon','180x180')})();
+
+const VER='1.3.0';
+const VER_AT='25/12/2026 às 12:06';
 const NOTES=[
-  'Novo visual inspirado no ReadBrew com prateleiras (Lendo agora, A seguir e Finalizados).',
-  'Notas privadas por página dentro de cada livro na Biblioteca.',
-  '5 padrões de cor aplicáveis a todo o app nos Ajustes (Matcha, Dourado, Rosa, Oceano e Lavanda).',
-  'Destaque maior para a sequência de dias seguidos (foguinho estilo Duolingo).',
-  'Lembrete diário nos Ajustes com opção de exportar alarme (.ics) para o Calendário do iPhone.'
+  'Agora pode pausar o timer e voltar no botão ✕ (e no PDF sem perder páginas).',
+  'Layout atualizado estilo prateleira com notas privadas por página.',
+  '5 cores no app (Matcha, Dourado, Rosa, Oceano, Lavanda) e foguinho em destaque.',
+  'Lembrete diário nos Ajustes com alarme (.ics) pro Calendário do iPhone.'
 ];
 const PALETTES=[
   {id:'matcha',n:'Matcha',c:'#65c485',s:'rgba(101,196,133,.16)',i:'#0b1a10'},
@@ -181,12 +188,13 @@ const applyTheme=()=>{
   r.setProperty('--c-ink',S.th=='claro'||S.th=='sepia'?'#ffffff':pal.i);
   if(S.th&&S.th!='escuro')document.documentElement.dataset.th=S.th;else delete document.documentElement.dataset.th;
 };
+const brandBar=()=>`<div class=brand><img src="${APP_ICON}" alt=""><span>${APP_NAME}</span></div>`;
 
 const V={
 hoje(){
   const b=cur(),g=gmin(),run=+L.ts,paused=isPaused(),m=run?(+L.tg||S.tm||g):(S.tm||g),D=new Set(days()),td=S.ses.filter(s=>s.d==day()),st=streak(),readToday=D.has(day());
   const msg=readToday?'Ofensiva garantida hoje! Continue firme.':st>0?'Leia alguns minutos hoje para não perder o foguinho!':'Comece hoje para acender seu primeiro foguinho.';
-  return`${nag()}
+  return`${brandBar()}${nag()}
   <div class=streak-card>
     <div class=streak-top>
       <div class=flame><div class=ico>${st>0?'🔥':'✨'}</div><div><b>${st} ${st==1?'dia':'dias'}</b><span>${msg}</span></div></div>
@@ -220,7 +228,7 @@ livros(){
       <div class=shelf-plank></div>
     </div>`;
   };
-  return`<div class=toprow><h2 style="margin:0">Biblioteca</h2><button class=pill-btn onclick="openAddModal('reading')">+ Adicionar</button></div>
+  return`${brandBar()}<div class=toprow><h2 style="margin:0">Biblioteca</h2><button class=pill-btn onclick="openAddModal('reading')">+ Adicionar</button></div>
   <div class=search><span>🔍</span><input id=qlib placeholder="Pesquisar na sua biblioteca" value="${esc(qLib)}" oninput="qLib=this.value;R();const e=$('#qlib');e.focus();e.setSelectionRange(e.value.length,e.value.length)"></div>
   ${groups.map(shelf).join('')}`;
 },
@@ -233,7 +241,7 @@ stats(){
   fin=S.books.filter(b=>bStatus(b)=='done'&&(!b.fin||b.fin.startsWith(yr))).length,
   hm=[...Array(28)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-27+i);const m=sum(S.ses.filter(s=>s.d==day(d)),'m');return`<i style="opacity:${m?(.3+Math.min(.7,m/60)).toFixed(2):.12}"></i>`}).join('');
   S.ses.forEach(s=>wd[new Date(s.d+'T12:00').getDay()]+=s.m);
-  return`<h2>Estatísticas</h2>
+  return`${brandBar()}<h2>Estatísticas</h2>
   <div class=panel>
     <small>Últimos 7 dias · minutos e páginas</small>
     <div class=b7>${w7.map(x=>`<span><div class=bw><i style="height:${x.m/mx*100}%"></i></div><b>${x.m}m</b><small>${x.p} pág · ${x.l}</small></span>`).join('')}</div>
@@ -248,7 +256,7 @@ stats(){
   <div class=panel><small>Atividade · últimos 28 dias</small><div class=hm>${hm}</div></div>`;
 },
 cfg(){
-  return`<h2>Ajustes</h2>
+  return`${brandBar()}<h2>Ajustes</h2>
   <div class=panel>
     <div class=set-row><div><b>Meta de livros no ano</b><br><small>Atualmente ${S.goal} livros</small></div><input type=number style="width:78px;text-align:center" value=${S.goal} onchange="S.goal=+this.value||1;save();R()"></div>
     <div class=set-row><div><b>Lembrete diário</b><br><small>Horário preferido para ler</small></div><div style="display:flex;align-items:center;gap:6px"><input type=time style="width:98px" value="${esc(S.remTime||'18:00')}" onchange="S.remTime=this.value;save()"><button class="${S.remOn?'pill-btn':''}" style="margin:0;padding:8px 12px" onclick="toggleRem()">${S.remOn?'Ativo':'Ativar'}</button></div></div>
@@ -267,7 +275,7 @@ cfg(){
     <small style="display:block;margin-top:8px">Backups automáticos (1 por dia):</small>
     <div>${Object.keys(L).filter(k=>/^bk\d{4}/.test(k)).sort().reverse().map(k=>`<button onclick="rest('${k}')">${k.slice(2)}</button>`).join('')||'<small>nenhum ainda</small>'}</div>
   </div>
-  <small style="display:block;line-height:1.6">Versão do app: ${VER}<br>Incrementada em ${VER_AT}<br><span id=sv>verificando servidor…</span><br>Instalado na tela inicial: ${navigator.standalone?'sim':'não'}<br>Último backup: ${L.lb?new Date(+L.lb).toLocaleDateString():'nunca'}</small>`;
+  <small style="display:block;line-height:1.6">App: ${APP_NAME}<br>Versão: ${VER} · ${VER_AT}<br><span id=sv>verificando servidor…</span><br>Instalado na tela inicial: ${navigator.standalone?'sim':'não'}<br>Último backup: ${L.lb?new Date(+L.lb).toLocaleDateString():'nunca'}</small>`;
 }};
 
 function R(){applyTheme();$('#v').innerHTML=V[tab]();document.querySelectorAll('nav b').forEach(b=>b.className=b.dataset.t==tab?'on':'');syncPauseUi();if(tab=='cfg')svchk()}
@@ -295,7 +303,7 @@ setInterval(()=>{
     if(sub)sub.textContent=isPaused()?'pausado · pág. '+(+L.sp||0):'começou na pág. '+(+L.sp||0);
     if(!isPaused()&&s>=g&&!L.bp){L.bp=1;alarm(true)}
   }
-  if(S.remOn&&S.remTime){const n=new Date(),hh=String(n.getHours()).padStart(2,0)+':'+String(n.getMinutes()).padStart(2,0),k=day()+' '+hh;if(hh===S.remTime&&L.lastRem!==k){L.lastRem=k;toast('📖 Hora da sua leitura diária!');try{if('Notification'in window&&Notification.permission=='granted')new Notification('Hora da leitura!',{body:'Que tal ler alguns minutos para manter sua sequência?'})}catch(e){}}}
+  if(S.remOn&&S.remTime){const n=new Date(),hh=String(n.getHours()).padStart(2,0)+':'+String(n.getMinutes()).padStart(2,0),k=day()+' '+hh;if(hh===S.remTime&&L.lastRem!==k){L.lastRem=k;toast('📖 Hora da sua leitura diária!');try{if('Notification'in window&&Notification.permission=='granted')new Notification(APP_NAME,{body:'Que tal ler alguns minutos para manter sua sequência?'})}catch(e){}}}
 },1000);
 
 /* Lembrete diário */
@@ -306,8 +314,8 @@ function toggleRem(){
 }
 function dlIcs(){
   const [h,m]=(S.remTime||'18:00').split(':'),d=day().replace(/-/g,'');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Leitura//PWA//PT','BEGIN:VEVENT','UID:'+Date.now()+'@leitura','DTSTAMP:'+d+'T120000Z','DTSTART:'+d+'T'+h+m+'00','RRULE:FREQ=DAILY','SUMMARY:Hora da leitura!','DESCRIPTION:Mantenha sua sequência no app Leitura.','BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:Hora da leitura!','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='lembrete-leitura.ics';a.click();
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AppDeLeituraJR//PWA//PT','BEGIN:VEVENT','UID:'+Date.now()+'@leiturajr','DTSTAMP:'+d+'T120000Z','DTSTART:'+d+'T'+h+m+'00','RRULE:FREQ=DAILY','SUMMARY:Hora da leitura!','DESCRIPTION:Mantenha sua sequência no '+APP_NAME+'.','BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:Hora da leitura!','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='lembrete-leitura-jr.ics';a.click();
 }
 
 /* Modais: Adicionar livro & Detalhes + Notas Privadas */
@@ -376,14 +384,14 @@ async function attach(id,i){const f=i.files[0];if(!f)return;await idb('put',id,a
 async function chk(){for(const b of S.books)if(b.pdf){if(await idb('get',b.id))delete b.np;else b.np=1}save();if(tab=='livros')R()}
 function toast(t){const d=document.createElement('div');d.className='ts';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1800)}
 function del(id){if(confirm('Remover livro?')){S.books=S.books.filter(b=>b.id!=id);save();R()}}
-function exp(){const a=document.createElement('a');L.lb=Date.now();a.href=URL.createObjectURL(new Blob([JSON.stringify({S,ann:Object.fromEntries(Object.entries(L).filter(([k])=>/^a\d/.test(k)))})]));a.download='leitura-backup.json';a.click()}
+function exp(){const a=document.createElement('a');L.lb=Date.now();a.href=URL.createObjectURL(new Blob([JSON.stringify({S,ann:Object.fromEntries(Object.entries(L).filter(([k])=>/^a\d/.test(k)))})]));a.download='leitura-jr-backup.json';a.click()}
 
 /* Novidades & verificação diária */
 function showWhatsNew(force=false){
   if(!force&&L.seenVer===VER)return;
   if($('#wn'))return;
   const d=document.createElement('div');d.id='wn';
-  d.innerHTML='<div><h2>Novidades · '+VER+'</h2><small>Incrementada em '+esc(VER_AT)+'</small><ul>'+NOTES.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><button class=btn onclick="L.seenVer=\''+VER+'\';$(\'#wn\').remove()">Entendi</button></div>';
+  d.innerHTML='<div><h2>Novidades · '+VER+'</h2><small>'+esc(APP_NAME)+' · '+esc(VER_AT)+'</small><ul>'+NOTES.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><button class=btn onclick="L.seenVer=\''+VER+'\';$(\'#wn\').remove()">Entendi</button></div>';
   document.body.append(d);
 }
 async function autoDailyCheck(){
