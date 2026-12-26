@@ -35,6 +35,9 @@ a{color:var(--c)}
 .brand img{width:22px;height:22px;border-radius:7px;display:block}
 .pill-btn{background:var(--c-soft);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px;margin:0}
 
+/* Ícones minimalistas estilo Miro */
+.ico-svg{width:19px;height:19px;display:block;flex:none}
+
 /* Streak hero estilo Duolingo */
 .streak-card{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--s)),var(--s));border:1px solid color-mix(in srgb,var(--c) 28%,var(--bd));border-radius:24px;padding:16px;margin-bottom:12px}
 .streak-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -71,7 +74,7 @@ textarea{min-height:72px;resize:vertical}
 .st{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0}.st b{font:700 18px -apple-system,system-ui,sans-serif}.st button{background:var(--s2);margin:0;padding:7px 14px}
 .sg{display:block;text-align:center;margin-top:6px}.sg u{color:var(--c);cursor:pointer}
 
-/* Prateleiras estilo ReadBrew + setas ⬅️ ➡️ ⬆️ ⬇️ */
+/* Prateleiras */
 .search{display:flex;align-items:center;gap:8px;background:var(--s);border:1px solid var(--bd);border-radius:16px;padding:0 12px;margin:4px 0 16px}
 .search input{border:0;background:transparent;padding:11px 0;margin:0;outline:none}
 .shelf-hd{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 8px}
@@ -118,11 +121,11 @@ details.tut-box li{margin-bottom:5px}
 .tut-shot b{display:block;font-size:12px;margin-bottom:6px;color:var(--c)}
 .tut-shot small{display:block;font-size:11.5px;color:color-mix(in srgb,var(--t) 82%,#fff);margin-top:6px;line-height:1.35}
 .tut-shot svg{width:100%;height:auto;border-radius:8px;display:block}
+.tb-ref{display:inline-grid;place-items:center;width:24px;height:20px;border-radius:6px;background:var(--bg);border:1px solid var(--bd);font-size:11px;font-weight:700;vertical-align:middle;margin:0 2px}
 
 /* Navegação inferior */
-nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:4px;background:color-mix(in srgb,var(--s) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--bd);border-radius:24px;padding:5px;box-shadow:0 8px 28px #0007;z-index:5}
-nav b{flex:1;text-align:center;padding:8px 2px;font-size:11px;font-weight:700;color:var(--m);border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-nav b span{font-size:17px;line-height:1.1}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:3px;background:color-mix(in srgb,var(--s) 90%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--bd);border-radius:24px;padding:5px;box-shadow:0 8px 28px #0007;z-index:5}
+nav b{flex:1;min-width:0;text-align:center;padding:8px 3px;font-size:10.5px;font-weight:700;color:var(--m);border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav b.on{background:var(--c-soft);color:var(--c)}
 
 /* Leitor PDF */
@@ -156,15 +159,15 @@ nav b.on{background:var(--c-soft);color:var(--c)}
 </style></head><body>
 <div id=v></div>
 <nav>
-  <b data-t=hoje><span>📖</span>Hoje</b>
-  <b data-t=livros><span>📚</span>Biblioteca</b>
-  <b data-t=stats><span>📊</span>Stats</b>
-  <b data-t=cfg><span>⚙️</span>Ajustes</b>
+  <b data-t=hoje><svg class=ico-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.8 6.5 4.8 4 6v12.5c2.5-1.2 5.5-1.2 8 .5 2.5-1.7 5.5-1.7 8-.5V6c-2.5-1.2-5.5-1.2-8 .5Z"/><path d="M12 6.5V19"/></svg>Hoje</b>
+  <b data-t=livros><svg class=ico-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>Biblioteca</b>
+  <b data-t=stats><svg class=ico-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-4"/></svg><span class=nav-st-lbl>Stats</span></b>
+  <b data-t=cfg><svg class=ico-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>Ajustes</b>
 </nav>
 <div id=rd hidden><div id=wr><div id=pages></div></div><div id=pn></div>
 <div class=tb>
   <button onclick=cl() title="Fechar PDF">✕</button>
-  <button id=pb onclick=togglePause() title="Pausar/Retomar">⏸</button>
+  <button id=pb onclick=togglePause() title="Pausar/Retomar timer da sessão">⏸</button>
   <button onclick=mark() title="Marcador de página">🔖</button>
   <button onclick=openReaderNotes() title="Notas privadas">📝</button>
   <button id=bd onclick=toggleEditMode() title="Modo edição (liga/desliga)">✎</button>
@@ -181,15 +184,15 @@ const APP_NAME='App de Leitura JR';
 const APP_ICON='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#1b1510"/><rect x="34" y="42" width="112" height="92" rx="18" fill="#65c485"/><path d="M146 62h12a16 16 0 0 1 0 32h-12" fill="none" stroke="#65c485" stroke-width="10" stroke-linecap="round"/><path d="M90 58v62M60 66c12-4 22 0 30 8 8-8 18-12 30-8v44c-12-4-22 0-30 8-8-8-18-12-30-8z" fill="#14110d"/></svg>');
 (()=>{const add=(rel,sz)=>{const l=document.createElement('link');l.rel=rel;if(sz)l.sizes=sz;l.href=APP_ICON;document.head.append(l)};add('icon');add('apple-touch-icon','180x180')})();
 
-/* Versionamento diário: 1 versão por dia (mesmo se editar 10x no dia) */
+/* Versionamento diário: 1 versão por dia */
 const VER='1.0.2';
 const VER_AT='26/12/2026 (diário)';
 const CHANGELOG=[
   {v:'1.0.2',d:'26/12/2026',items:[
-    'Stats e Hoje: tempo acima de 60 min convertido para horas e minutos.',
-    'Pop-up de novidades acumulativo (mostra versões não vistas após ausências) com rolagem própria.',
-    'Tutorial expandido em Ajustes: link para baixar PDFs, instalação no iOS/Android, aba Stats, Ajustes, backup 1x/dia e alarme.',
-    'Leitor de PDF: ✎ liga/desliga edição (2º toque volta a rolar), 🖍 marca-texto e gaveta compacta de notas privadas.'
+    'Barra inferior com ícones minimalistas padronizados e rótulo Estatísticas (quando couber).',
+    'Backup automático ativando sozinho na 1ª abertura do dia (sem ficar pendente).',
+    'Tutorial atualizado com os botões atuais do leitor e aviso de que ⏸ controla o mesmo timer de fora.',
+    'Stats e Hoje: tempo acima de 60 min convertido para horas e minutos.'
   ]},
   {v:'1.0.1',d:'25/12/2026',items:[
     'Setas das prateleiras (⬅️ ➡️ na estante, ⬆️ ⬇️ entre estantes), avisos de PDF e descarte de sessão.'
@@ -210,7 +213,8 @@ const days=()=>[...new Set(S.ses.map(s=>s.d))];
 
 function ensureDailyAutoBackup(){
   const today=day();
-  if(!L.rt||L.autoBkDay===today)return;
+  if(!L.rt)save();
+  if(L.autoBkDay===today)return;
   try{
     const key='bk'+today;
     if(!L[key])L[key]=L.rt;
@@ -245,6 +249,11 @@ const applyTheme=()=>{
   r.setProperty('--c',pal.c);r.setProperty('--c-soft',pal.s);
   r.setProperty('--c-ink',S.th=='claro'||S.th=='sepia'?'#ffffff':pal.i);
   if(S.th&&S.th!='escuro')document.documentElement.dataset.th=S.th;else delete document.documentElement.dataset.th;
+};
+const syncNavLabels=()=>{
+  const el=$('.nav-st-lbl');
+  if(!el)return;
+  el.textContent=window.innerWidth>=380?'Estatísticas':'Stats';
 };
 const brandBar=()=>`<div class=brand><img src="${APP_ICON}" alt=""><span>${APP_NAME}</span></div>`;
 
@@ -329,7 +338,7 @@ const tutShots=()=>`
 <div class=tut-imgs>
   <div class=tut-shot>
     <b>iPhone / iOS (Safari)</b>
-    <svg viewBox="0 0 180 110"><rect width="180" height="110" rx="10" fill="#1e1913"/><rect x="18" y="12" width="144" height="62" rx="8" fill="#272018"/><text x="90" y="38" fill="#f5efe6" font-size="11" text-anchor="middle" font-family="sans-serif">Compartilhar (⬆)</text><text x="90" y="56" fill="#65c485" font-size="11" text-anchor="middle" font-family="sans-serif" font-weight="bold">Adicionar à Tela de Início</text><rect x="52" y="82" width="76" height="18" rx="6" fill="#65c485"/><text x="90" y="95" fill="#0b1a10" font-size="10" text-anchor="middle" font-family="sans-serif" font-weight="bold">Abrir como App</text></svg>
+    <svg viewBox="0 0 180 110"><rect width="180" height="110" rx="10" fill="#1e1913"/><rect x="18" y="12" width="144" height="62" rx="8" fill="#272018"/><text x="90" y="38" fill="#f5efe6" font-size="11" text-anchor="middle" font-family="sans-serif">Compartilhar</text><text x="90" y="56" fill="#65c485" font-size="11" text-anchor="middle" font-family="sans-serif" font-weight="bold">Adicionar à Tela de Início</text><rect x="52" y="82" width="76" height="18" rx="6" fill="#65c485"/><text x="90" y="95" fill="#0b1a10" font-size="10" text-anchor="middle" font-family="sans-serif" font-weight="bold">Abrir como App</text></svg>
     <small>No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</small>
   </div>
   <div class=tut-shot>
@@ -353,7 +362,7 @@ hoje(){
   <div class=panel>
     <div class=hero><svg viewBox="0 0 200 200"><circle class=tr cx=100 cy=100 r=90 /><circle id=rg class=pr cx=100 cy=100 r=90 stroke-dasharray=565.5 stroke-dashoffset=565.5 /></svg><div class=ctr><div id=tm>${mm(m*60)}</div><small id=tmsub>${run?(paused?'pausado · pág. '+(+L.sp||0):'começou na pág. '+(+L.sp||0)):'foco de leitura'}</small></div></div>
     ${run?'':`<div class=ch>${[10,15,20,30,45,60].map(x=>`<button class="${x==m?'on':''}" onclick="setM(${x})">${x}</button>`).join('')}</div><div class=st><button onclick="setM(${m-5})">−5</button><b>${m} min</b><button onclick="setM(${m+5})">+5</button></div><small class=sg>Sugestão progressiva: ${g} min${g!=m?` · <u onclick="setM(${g})">usar</u>`:''}</small>`}
-    ${run?`<div class=row2><button class="btn sec" onclick="togglePause()">${paused?'▶ Retomar':'⏸ Pausar'}</button><button class=btn onclick="stop()">Finalizar leitura</button></div><button class="btn danger" style="margin-top:8px" onclick="discardSession()">🗑 Descartar sessão</button>`:`<button class=btn onclick="start()">Começar sessão de leitura</button>`}
+    ${run?`<div class=row2><button class="btn sec" onclick="togglePause()">${paused?'▶ Retomar':'⏸ Pausar'}</button><button class=btn onclick="stop()">Finalizar leitura</button></div><button class="btn danger" style="margin-top:8px" onclick="discardSession()">Descartar sessão</button>`:`<button class=btn onclick="start()">Começar sessão de leitura</button>`}
     <small class=sg>Hoje: ${fmtDur(sum(td,'m'))} · ${sum(td,'p')} páginas lidas</small>
   </div>
   ${b?`<div class=card onclick="openBookModal(${b.id})" style="cursor:pointer"><div class=cv style="background:${cv(b)}">${cvHtml(b)}</div><div class=fl><b>${esc(b.title)}</b><div class=bar><i style="width:${pct(b)}%"></i></div><small>pág. ${b.page} de ${b.pages} · ${pct(b)}%${(b.notes||[]).length?' · '+(b.notes.length)+' nota(s)':''}</small></div></div>`:`<div class=card onclick="tab='livros';R()" style="cursor:pointer">Toque aqui para adicionar seu primeiro livro na estante.</div>`}`;
@@ -372,12 +381,12 @@ livros(){
     <div class=shelf-box ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropShelf(event,'${g.k}')">
       <div class=shelf-row>
         ${items.map((b,i)=>`<div class=bk-wrap draggable=true ondragstart="onDragStartBook(event,${b.id})" ondragover="event.preventDefault()" ondrop="onDropShelf(event,'${g.k}',${b.id})">
-          <div class=bk-slot style="background:${cv(b)}" onclick="openBookModal(${b.id})">${b.cover?`<img class=cov src="${esc(b.cover)}" alt="">`:''}${b.np?`<span class=nt>⚠️</span>`:((b.notes||[]).length?`<span class=nt>📝${b.notes.length}</span>`:'')}<div class=tt>${esc(b.title)}</div><span class=pc>${pct(b)}%</span></div>
+          <div class=bk-slot style="background:${cv(b)}" onclick="openBookModal(${b.id})">${b.cover?`<img class=cov src="${esc(b.cover)}" alt="">`:''}${b.np?`<span class=nt>!</span>`:((b.notes||[]).length?`<span class=nt>${b.notes.length}n</span>`:'')}<div class=tt>${esc(b.title)}</div><span class=pc>${pct(b)}%</span></div>
           <div class=bk-mv>
-            <button title="Mover para trás na prateleira" ${i==0?'disabled':''} onclick="moveBookInShelf(${b.id},-1)">⬅️</button>
-            <button title="Mover para frente na prateleira" ${i==items.length-1?'disabled':''} onclick="moveBookInShelf(${b.id},1)">➡️</button>
-            <button title="Prateleira acima" ${gi==0?'disabled':''} onclick="moveBookShelfDir(${b.id},-1)">⬆️</button>
-            <button title="Prateleira abaixo" ${gi==groups.length-1?'disabled':''} onclick="moveBookShelfDir(${b.id},1)">⬇️</button>
+            <button title="Mover para trás na prateleira" ${i==0?'disabled':''} onclick="moveBookInShelf(${b.id},-1)">←</button>
+            <button title="Mover para frente na prateleira" ${i==items.length-1?'disabled':''} onclick="moveBookInShelf(${b.id},1)">→</button>
+            <button title="Prateleira acima" ${gi==0?'disabled':''} onclick="moveBookShelfDir(${b.id},-1)">↑</button>
+            <button title="Prateleira abaixo" ${gi==groups.length-1?'disabled':''} onclick="moveBookShelfDir(${b.id},1)">↓</button>
           </div>
         </div>`).join('')}
         ${g.add?`<div class=bk-add onclick="openAddModal('${g.k}')"><div class=pl>+</div>Adicionar<br>livro</div>`:(!items.length?'<small style="padding:40px 8px">Nenhum livro finalizado ainda.</small>':'')}
@@ -387,7 +396,7 @@ livros(){
   };
   return`${brandBar()}<div class=toprow><h2 style="margin:0">Biblioteca</h2><button class=pill-btn onclick="openAddModal('reading')">+ Adicionar</button></div>
   <div class=search><span>🔍</span><input id=qlib placeholder="Pesquisar na sua biblioteca" value="${esc(qLib)}" oninput="qLib=this.value;R();const e=$('#qlib');e.focus();e.setSelectionRange(e.value.length,e.value.length)"></div>
-  <small style="display:block;margin:-8px 2px 6px">⬅️ ➡️ ordenam na prateleira · ⬆️ ⬇️ mudam de prateleira.</small>
+  <small style="display:block;margin:-8px 2px 6px">← → ordenam na prateleira · ↑ ↓ mudam de prateleira.</small>
   ${groups.map(shelf).join('')}`;
 },
 stats(){
@@ -421,53 +430,54 @@ cfg(){
     <div class=panel>
       <div class=toprow style="margin-bottom:4px"><b>Guia completo do ${APP_NAME}</b><button class=pill-btn style="padding:6px 12px;font-size:12px" onclick="window.print()">Salvar / Imprimir PDF</button></div>
       <small>Tudo o que você precisa para instalar, baixar livros, ler e manter seus dados.</small>
-      <details class=tut-box open><summary>📲 1º uso: instalar na tela inicial <span>▾</span></summary>
+      <details class=tut-box open><summary>1º uso: instalar na tela inicial <span>▾</span></summary>
         <p>Na primeira vez que abrir no navegador, adicione à tela inicial para usar como app e <b>sempre abra por ele</b> (dados e PDFs ficam isolados no app).</p>
         ${tutShots()}
       </details>
-      <details class=tut-box open><summary>📥 Baixar PDFs e adicionar no app <span>▾</span></summary>
+      <details class=tut-box open><summary>Baixar PDFs e adicionar no app <span>▾</span></summary>
         <ul>
           <li>Site para baixar PDF: <a href="https://drivedepobre.com/livros" target="_blank" rel="noopener">https://drivedepobre.com/livros</a>.</li>
           <li><b>Depois de baixar:</b> vá em <b>Biblioteca → + Adicionar</b> (ou abra um livro sem anexo e toque em <b>Anexar PDF</b>) para importar o arquivo para dentro do app.</li>
           <li>As capas são geradas da 1ª página offline ou via <b>Buscar capa</b>.</li>
         </ul>
       </details>
-      <details class=tut-box><summary>⏱ Hoje: timer, pausa e ofensiva <span>▾</span></summary>
+      <details class=tut-box><summary>Hoje: timer, pausa e ofensiva <span>▾</span></summary>
         <ul>
           <li>Escolha a duração ou aceite a sugestão progressiva.</li>
           <li><b>Pausar/Retomar</b> segura o relógio sem perder o tempo ativo; <b>Descartar sessão</b> cancela sem salvar.</li>
           <li>Ao finalizar, informe a página atual para atualizar progresso e foguinho diário.</li>
         </ul>
       </details>
-      <details class=tut-box><summary>📚 Biblioteca e prateleiras <span>▾</span></summary>
+      <details class=tut-box><summary>Biblioteca e prateleiras <span>▾</span></summary>
         <ul>
-          <li><b>⬅️ ➡️</b> mudam a ordem do livro dentro da mesma prateleira.</li>
-          <li><b>⬆️ ⬇️</b> movem entre <i>Lendo agora</i>, <i>A seguir</i> e <i>Finalizados</i>.</li>
+          <li><b>← →</b> mudam a ordem do livro dentro da mesma prateleira.</li>
+          <li><b>↑ ↓</b> movem entre <i>Lendo agora</i>, <i>A seguir</i> e <i>Finalizados</i>.</li>
         </ul>
       </details>
-      <details class=tut-box><summary>📖 Leitor de PDF (barra simplificada) <span>▾</span></summary>
+      <details class=tut-box><summary>Leitor de PDF (barra atual) <span>▾</span></summary>
         <ul>
-          <li><b>✕</b> fecha e salva a posição · <b>⏸</b> pausa/retoma · <b>🔖</b> marca/remove página (só no botão).</li>
-          <li><b>📝</b> abre a gaveta compacta de notas privadas sem esconder o trecho de cima.</li>
-          <li><b>✎</b> liga/desliga o modo edição (2º toque volta a rolar) · <b>🖍</b> marca-texto · <b>🧽</b> borracha · <b>↩</b> desfazer · <b>Aa</b> tema · <b>−/+</b> zoom.</li>
+          <li><span class=tb-ref>✕</span> fecha e salva a posição.</li>
+          <li><span class=tb-ref>⏸</span> pausa/retoma <b>o timer da sessão (o mesmo de fora da aba Hoje)</b> — sincroniza nos dois lugares.</li>
+          <li><span class=tb-ref>🔖</span> marca/remove página (só no botão) · <span class=tb-ref>📝</span> gaveta compacta de notas privadas.</li>
+          <li><span class=tb-ref>✎</span> liga/desliga edição (2º toque volta a rolar) · <span class=tb-ref>🖍</span> marca-texto · <span class=tb-ref>🧽</span> borracha · <span class=tb-ref>↩</span> desfazer · <span class=tb-ref>Aa</span> tema · <span class=tb-ref>−/+</span> zoom.</li>
         </ul>
       </details>
-      <details class=tut-box><summary>📊 Aba Stats (estatísticas) <span>▾</span></summary>
+      <details class=tut-box><summary>Aba Estatísticas <span>▾</span></summary>
         <ul>
           <li>Mostra tempo (convertido em horas acima de 60 min) e páginas dos últimos 7 dias, meta anual e mapa de atividade dos últimos 28 dias.</li>
           <li>Indica <b>melhor dia</b> da semana (quais dias você mais lê), sequência atual, melhor sequência e páginas/hora.</li>
         </ul>
       </details>
-      <details class=tut-box><summary>⚙️ Ajustes, alarme e backup diário <span>▾</span></summary>
+      <details class=tut-box><summary>Ajustes, alarme e backup diário <span>▾</span></summary>
         <ul>
           <li><b>Meta anual & Cor/Fundo:</b> ajuste sua meta de livros e o tema visual.</li>
           <li><b>Lembrete diário & .ics:</b> defina o horário para lembrar de ler e baixe o alarme recorrente para o calendário do iPhone.</li>
-          <li><b>Backup automático:</b> roda apenas <b>1x por dia na 1ª abertura</b> (mantendo os últimos 7 dias).</li>
+          <li><b>Backup automático:</b> ativo por padrão, roda <b>1x por dia na 1ª abertura</b> (mantendo os últimos 7 dias).</li>
           <li><b>Exportar/Importar JSON:</b> use para mover dados entre aparelhos (PDFs precisam ser anexados novamente).</li>
           <li><b>Atualizar app:</b> limpa cache antigo sem apagar seus dados.</li>
         </ul>
       </details>
-      <details class=tut-box open><summary>✨ Novidades & versões diárias <span>▾</span></summary>
+      <details class=tut-box open><summary>Novidades & versões diárias <span>▾</span></summary>
         <p>Versões seguem o padrão diário (várias alterações no mesmo dia mantêm a mesma versão).</p>
         ${CHANGELOG.map(c=>`<p><b>v${c.v}</b> (${c.d})</p><ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join('')}
       </details>
@@ -477,7 +487,7 @@ cfg(){
   <div class=panel>
     <div class=set-row><div><b>Meta de livros no ano</b><br><small>Atualmente ${S.goal} livros</small></div><input type=number style="width:78px;text-align:center" value=${S.goal} onchange="S.goal=+this.value||1;save();R()"></div>
     <div class=set-row><div><b>Lembrete diário</b><br><small>Horário preferido para ler</small></div><div style="display:flex;align-items:center;gap:6px"><input type=time style="width:98px" value="${esc(S.remTime||'18:00')}" onchange="S.remTime=this.value;save()"><button class="${S.remOn?'pill-btn':''}" style="margin:0;padding:8px 12px" onclick="toggleRem()">${S.remOn?'Ativo':'Ativar'}</button></div></div>
-    <div style="padding-top:10px"><button class="btn sec" style="padding:11px;font-size:14px" onclick="dlIcs()">📅 Baixar alarme diário (.ics) para o iPhone</button><small style="display:block;margin-top:6px">No iOS offline, o evento recorrente no Calendário garante o aviso mesmo com o app fechado.</small></div>
+    <div style="padding-top:10px"><button class="btn sec" style="padding:11px;font-size:14px" onclick="dlIcs()">Baixar alarme diário (.ics) para o iPhone</button><small style="display:block;margin-top:6px">No iOS offline, o evento recorrente no Calendário garante o aviso mesmo com o app fechado.</small></div>
   </div>
   <div class=panel>
     <b>Cor do app</b>
@@ -486,21 +496,22 @@ cfg(){
   </div>
   <div class=panel>
     <button class="btn sec" onclick=exp()>Exportar backup (JSON)</button>
-    <button class="btn sec" style="margin-top:8px" onclick=upd()>🔄 Atualizar app (não apaga seus dados)</button>
-    <button class="btn sec" style="margin-top:8px" onclick=showWhatsNew(true)>✨ Novidades da versão</button>
+    <button class="btn sec" style="margin-top:8px" onclick=upd()>Atualizar app (não apaga seus dados)</button>
+    <button class="btn sec" style="margin-top:8px" onclick=showWhatsNew(true)>Novidades da versão</button>
     <div style="margin-top:12px"><small>Importar backup</small><input type=file accept=.json onchange=imp(this)></div>
     <small style="display:block;margin-top:8px">Backups automáticos (1x/dia na 1ª abertura):</small>
     <div>${autoBk.map(k=>`<button onclick="rest('${k}')">${k.slice(2)}</button>`).join('')||'<small>nenhum ainda</small>'}</div>
   </div>
-  <small style="display:block;line-height:1.6">App: ${APP_NAME}<br>Versão: ${VER} · ${VER_AT}<br><span id=sv>verificando servidor…</span><br>Instalado na tela inicial: ${navigator.standalone?'sim':'não'}<br>Último backup manual: ${L.lb?new Date(+L.lb).toLocaleDateString():'nunca'}<br>Auto-backup do dia: ${L.autoBkDay||'pendente'}</small>`;
+  <small style="display:block;line-height:1.6">App: ${APP_NAME}<br>Versão: ${VER} · ${VER_AT}<br><span id=sv>verificando servidor…</span><br>Instalado na tela inicial: ${navigator.standalone?'sim':'não'}<br>Último backup manual: ${L.lb?new Date(+L.lb).toLocaleDateString():'nunca'}<br>Auto-backup do dia: ${L.autoBkDay||'ativo'}</small>`;
 }};
 
-function R(){applyTheme();$('#v').innerHTML=V[tab]();document.querySelectorAll('nav b').forEach(b=>b.className=b.dataset.t==tab?'on':'');syncPauseUi();if(tab=='cfg'&&cfgSub=='geral')svchk()}
+function R(){applyTheme();ensureDailyAutoBackup();$('#v').innerHTML=V[tab]();document.querySelectorAll('nav b').forEach(b=>b.className=b.dataset.t==tab?'on':'');syncNavLabels();syncPauseUi();if(tab=='cfg'&&cfgSub=='geral')svchk()}
 document.querySelectorAll('nav b').forEach(b=>b.onclick=()=>{tab=b.dataset.t;R()});
+addEventListener('resize',syncNavLabels);
 
 /* Timer + Pausa + Descartar */
 function start(silent=false){wake(true);AC=new(window.AudioContext||webkitAudioContext)();AC.resume();L.ts=Date.now();L.pt='0';L.pz='';L.tg=S.tm||gmin();L.sp=(cur()||{page:0}).page;L.bp='';if(!silent)R()}
-function togglePause(){if(!+L.ts)return;if(isPaused()){L.pt=String((+L.pt||0)+Math.max(0,Date.now()-(+L.pz||Date.now())));L.pz='';wake(true);toast('▶ Leitura retomada')}else{L.pz=String(Date.now());wake(false);toast('⏸ Leitura pausada')}syncPauseUi();if(tab=='hoje'&&!$('#fs'))R()}
+function togglePause(){if(!+L.ts)return;if(isPaused()){L.pt=String((+L.pt||0)+Math.max(0,Date.now()-(+L.pz||Date.now())));L.pz='';wake(true);toast('Timer retomado')}else{L.pz=String(Date.now());wake(false);toast('Timer pausado')}syncPauseUi();if(tab=='hoje'&&!$('#fs'))R()}
 function discardSession(){
   if(!+L.ts)return;
   if(!confirm('Descartar esta sessão sem salvar minutos, páginas ou ofensiva?'))return;
@@ -512,12 +523,12 @@ function stop(){
   if(isPaused()){L.pt=String((+L.pt||0)+Math.max(0,Date.now()-(+L.pz||Date.now())));L.pz=''}
   const active=activeMs(),m=Math.max(1,Math.round(active/6e4)),pMin=Math.round((+L.pt||0)/6e4);
   const b=cur(),sp=+L.sp||0,c=b?[b.mk&&b.mk.n,+L['p'+b.id]].find(x=>x>sp):0,d=document.createElement('div');d.id='fs';
-  d.innerHTML='<div><h2>Finalizar leitura</h2><p>'+fmtDur(m)+' ativos'+(pMin?' · '+fmtDur(pMin)+' pausados':'')+(b?' · começou na pág. '+sp:'')+'</p>'+(b?'<small>Parei na página</small><input id=fp type=text inputmode=numeric pattern="[0-9]*" value="'+(c||'')+'" onfocus="this.select()" oninput="syn(0,'+sp+')"><small>ou: páginas lidas</small><input id=fr type=text inputmode=numeric pattern="[0-9]*" value="'+(c?c-sp:'')+'" onfocus="this.select()" oninput="syn(1,'+sp+')">':'')+'<button class=btn style="margin-top:12px" onclick="fin('+m+')">Salvar e finalizar</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">🗑 Descartar sessão</button><button class="btn sec" style="margin-top:8px" onclick="$(\'#fs\').remove()">Continuar lendo</button></div>';document.body.append(d)
+  d.innerHTML='<div><h2>Finalizar leitura</h2><p>'+fmtDur(m)+' ativos'+(pMin?' · '+fmtDur(pMin)+' pausados':'')+(b?' · começou na pág. '+sp:'')+'</p>'+(b?'<small>Parei na página</small><input id=fp type=text inputmode=numeric pattern="[0-9]*" value="'+(c||'')+'" onfocus="this.select()" oninput="syn(0,'+sp+')"><small>ou: páginas lidas</small><input id=fr type=text inputmode=numeric pattern="[0-9]*" value="'+(c?c-sp:'')+'" onfocus="this.select()" oninput="syn(1,'+sp+')">':'')+'<button class=btn style="margin-top:12px" onclick="fin('+m+')">Salvar e finalizar</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">Descartar sessão</button><button class="btn sec" style="margin-top:8px" onclick="$(\'#fs\').remove()">Continuar lendo</button></div>';document.body.append(d)
 }
 const syn=(w,sp)=>{const a=$('#fp'),r=$('#fr');if(w)a.value=r.value===''?'':sp+(+r.value||0);else r.value=a.value===''?'':Math.max(0,(+a.value||0)-sp)};
 function fin(m){const b=cur(),sp=+L.sp||0,a=$('#fp'),r=$('#fr'),q=b?Math.min(b.pages,Math.max(0,a.value!==''?+a.value||0:r.value!==''?sp+(+r.value||0):sp)):0,p=b?Math.max(0,q-sp):0;S.ses.push({d:day(),m,p,b:b&&b.id});if(b){b.page=Math.max(b.page,q);if(b.page>=b.pages&&!b.fin){b.fin=day();b.st='done';S.cur=(S.books.find(x=>bStatus(x)=='reading')||S.books.find(x=>bStatus(x)=='next')||b).id}}L.ts='';L.pt='0';L.pz='';wake(false);$('#fs').remove();save();R()}
 function beep(){try{AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.value=.5;o.start();o.stop(AC.currentTime+.6)}catch(e){}navigator.vibrate&&navigator.vibrate([300,100,300])}
-let AL;function alarm(on){clearInterval(AL);const o=$('#al');o&&o.remove();if(!on)return;beep();AL=setInterval(beep,1600);const d=document.createElement('div');d.id='al';d.innerHTML='<div><h2>⏰ Tempo!</h2><p>Você completou '+fmtDur(L.tg)+' de leitura.</p><button class=btn onclick="alarm(false)">Parar alarme e continuar</button><button class="btn sec" style="margin-top:8px" onclick="L.tg=+L.tg+5;L.bp=\'\';alarm(false)">Mais 5 minutos</button><button class="btn sec" style="margin-top:8px" onclick="stop()">Finalizar leitura</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">🗑 Descartar sessão</button></div>';document.body.append(d)}
+let AL;function alarm(on){clearInterval(AL);const o=$('#al');o&&o.remove();if(!on)return;beep();AL=setInterval(beep,1600);const d=document.createElement('div');d.id='al';d.innerHTML='<div><h2>Tempo!</h2><p>Você completou '+fmtDur(L.tg)+' de leitura.</p><button class=btn onclick="alarm(false)">Parar alarme e continuar</button><button class="btn sec" style="margin-top:8px" onclick="L.tg=+L.tg+5;L.bp=\'\';alarm(false)">Mais 5 minutos</button><button class="btn sec" style="margin-top:8px" onclick="stop()">Finalizar leitura</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">Descartar sessão</button></div>';document.body.append(d)}
 setInterval(()=>{
   if(+L.ts){
     const s=activeMs()/1e3|0,g=(+L.tg||S.tm||gmin())*60,e=$('#tm'),sub=$('#tmsub');
@@ -525,7 +536,7 @@ setInterval(()=>{
     if(sub)sub.textContent=isPaused()?'pausado · pág. '+(+L.sp||0):'começou na pág. '+(+L.sp||0);
     if(!isPaused()&&s>=g&&!L.bp){L.bp=1;alarm(true)}
   }
-  if(S.remOn&&S.remTime){const n=new Date(),hh=String(n.getHours()).padStart(2,0)+':'+String(n.getMinutes()).padStart(2,0),k=day()+' '+hh;if(hh===S.remTime&&L.lastRem!==k){L.lastRem=k;toast('📖 Hora da sua leitura diária!');try{if('Notification'in window&&Notification.permission=='granted')new Notification(APP_NAME,{body:'Que tal ler alguns minutos para manter sua sequência?'})}catch(e){}}}
+  if(S.remOn&&S.remTime){const n=new Date(),hh=String(n.getHours()).padStart(2,0)+':'+String(n.getMinutes()).padStart(2,0),k=day()+' '+hh;if(hh===S.remTime&&L.lastRem!==k){L.lastRem=k;toast('Hora da sua leitura diária!');try{if('Notification'in window&&Notification.permission=='granted')new Notification(APP_NAME,{body:'Que tal ler alguns minutos para manter sua sequência?'})}catch(e){}}}
 },1000);
 
 function toggleRem(){S.remOn=!S.remOn;if(S.remOn&&'Notification'in window&&Notification.permission=='default')Notification.requestPermission().catch(()=>{});save();R()}
@@ -574,12 +585,12 @@ function openBookModal(id){
       <button class="btn sec" onclick="S.cur=${b.id};bStatusSet(${b.id});save();$('#bm').remove();tab='hoje';R()">Ir pro timer</button>
     </div>
     <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
-      <button class=bt onclick="triggerAttachPdf(${b.id})">${hasPdf?'📎 Trocar PDF':'📎 Anexar PDF'}</button>
+      <button class=bt onclick="triggerAttachPdf(${b.id})">${hasPdf?'Trocar PDF':'Anexar PDF'}</button>
       <input id=pdfPick type=file accept=application/pdf hidden onchange="attach(${b.id},this);$('#bm').remove()">
-      ${hasPdf?`<button onclick="removePdf(${b.id})">📄 Remover PDF</button>`:''}
-      <label class=bt>🖼 Capa<input type=file accept=image/* hidden onchange="setCoverFile(${b.id},this)"></label>
-      <button onclick="fetchCoverOnline(${b.id})">🔎 Buscar capa</button>
-      <button onclick="del(${b.id});$('#bm').remove()">🗑 Livro</button>
+      ${hasPdf?`<button onclick="removePdf(${b.id})">Remover PDF</button>`:''}
+      <label class=bt>Capa<input type=file accept=image/* hidden onchange="setCoverFile(${b.id},this)"></label>
+      <button onclick="fetchCoverOnline(${b.id})">Buscar capa</button>
+      <button onclick="del(${b.id});$('#bm').remove()">Livro</button>
     </div>
     <hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">
     <b>Notas privadas (${notes.length})</b>
@@ -618,7 +629,7 @@ function toggleHist(id){const h=$('#rnhist');if(!h)return;const open=h.style.dis
 function addReaderNote(id){const b=S.books.find(x=>x.id==id),t=$('#rntxt').value.trim(),p=+$('#rnpg').value||cp||b.page||0;if(!b||!t)return;b.notes=b.notes||[];b.notes.push({p,t,d:day()});save();openReaderNotes(true);toast('Nota salva')}
 
 function imp(i){const f=i.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);S=o.S||o;Object.entries(o.ann||{}).forEach(([k,v])=>L[k]=v);save();alert('Backup restaurado. Os PDFs precisam ser anexados de novo.');R();chk()}).catch(()=>alert('Arquivo inválido'))}
-const nag=()=>S.ses.length&&Date.now()-(+L.lb||0)>2592e5?'<div class=warn-ban onclick="tab=\'cfg\';R()"><span>⚠️ Sem backup há mais de 3 dias. Toque para exportar.</span><span>›</span></div>':'';
+const nag=()=>S.ses.length&&Date.now()-(+L.lb||0)>2592e5?'<div class=warn-ban onclick="tab=\'cfg\';R()"><span>Sem backup há mais de 3 dias. Toque para exportar.</span><span>›</span></div>':'';
 navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(p=>L.pst=p?1:0).catch(()=>{});
 async function upd(){try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 async function svchk(){const e=$('#sv');if(!e)return;try{const t=await(await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const VER='([^']*)'/),v=m?m[1]:'?';e.innerHTML='Versão no servidor: <b>'+v+'</b>'+(v==VER?' ✔ igual a este aparelho':' ⚠️ diferente: toque em Atualizar app')}catch(x){e.textContent='Versão no servidor: sem conexão'}}
@@ -721,13 +732,13 @@ const RT=['','sepia','escuro','noite'],rt=()=>{S.rt=RT[(RT.indexOf(S.rt||'')+1)%
 let WL;const wake=async on=>{try{if(on)WL=await navigator.wakeLock.request('screen');else{WL&&WL.release();WL=null}}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&((+L.ts&&!isPaused())||!$('#rd').hidden))wake(true)});
 const mpos=()=>{const H=ph()+10,t=wr.scrollTop+wr.clientHeight/3,n=Math.min(rd.pdf.numPages,Math.max(1,Math.floor(t/H)+1));return{n,y:Math.min(1,Math.max(0,(t-(n-1)*H)/ph()))}},bk=()=>S.books.find(x=>x.id==rd.id);
-function pm(n){const m=bk()&&bk().mk,d=pgEl(n);if(m&&m.n==n&&d){const e=document.createElement('div');e.className='mk';e.style.top=m.y*100+'%';e.innerHTML='<span><i class=mh onpointerdown="mdrag(event)">⇅</i>🔖 parei aqui<i onclick="unmark()">✕</i></span>';d.append(e)}}
+function pm(n){const m=bk()&&bk().mk,d=pgEl(n);if(m&&m.n==n&&d){const e=document.createElement('div');e.className='mk';e.style.top=m.y*100+'%';e.innerHTML='<span><i class=mh onpointerdown="mdrag(event)">⇅</i>parei aqui<i onclick="unmark()">✕</i></span>';d.append(e)}}
 function mdrag(e){e.preventDefault();e.stopPropagation();const h=e.target,el=h.closest('.mk'),r=wr.getBoundingClientRect();let y=e.clientY,t=0;h.setPointerCapture(e.pointerId);el.style.cssText+=';position:fixed;left:0;right:0;top:'+y+'px';
 t=setInterval(()=>{if(y<r.top+70)wr.scrollTop-=14;else if(y>r.bottom-90)wr.scrollTop+=14},16);
 h.onpointermove=ev=>{y=ev.clientY;el.style.top=y+'px'};
-h.onpointerup=h.onpointercancel=()=>{clearInterval(t);h.onpointermove=h.onpointerup=h.onpointercancel=null;const H=ph()+10,q=wr.getBoundingClientRect(),u=wr.scrollTop+y-q.top-8,n=Math.min(rd.pdf.numPages,Math.max(1,Math.floor(u/H)+1));bk().mk={n,y:Math.min(1,Math.max(0,(u-(n-1)*H)/ph()))};save();document.querySelectorAll('.mk').forEach(x=>x.remove());pm(n);toast('🔖 Marcador movido (pág. '+n+')')}}
+h.onpointerup=h.onpointercancel=()=>{clearInterval(t);h.onpointermove=h.onpointerup=h.onpointercancel=null;const H=ph()+10,q=wr.getBoundingClientRect(),u=wr.scrollTop+y-q.top-8,n=Math.min(rd.pdf.numPages,Math.max(1,Math.floor(u/H)+1));bk().mk={n,y:Math.min(1,Math.max(0,(u-(n-1)*H)/ph()))};save();document.querySelectorAll('.mk').forEach(x=>x.remove());pm(n);toast('Marcador movido (pág. '+n+')')}}
 function unmark(){const b=bk();delete b.mk;save();document.querySelectorAll('.mk').forEach(x=>x.remove());toast('Marcador removido')}
-function mark(){const b=bk(),e=document.querySelector('.mk');if(e){const r=e.getBoundingClientRect(),w=wr.getBoundingClientRect();if(r.bottom>w.top&&r.top<w.bottom)return unmark()}b.mk=mpos();save();document.querySelectorAll('.mk').forEach(x=>x.remove());pm(b.mk.n);toast('🔖 Marcado na pág. '+b.mk.n)}
+function mark(){const b=bk(),e=document.querySelector('.mk');if(e){const r=e.getBoundingClientRect(),w=wr.getBoundingClientRect();if(r.bottom>w.top&&r.top<w.bottom)return unmark()}b.mk=mpos();save();document.querySelectorAll('.mk').forEach(x=>x.remove());pm(b.mk.n);toast('Marcado na pág. '+b.mk.n)}
 function autom(){const b=bk(),p=mpos(),m=b&&b.mk;if(b&&(!m||p.n>m.n||(p.n==m.n&&p.y>m.y))){b.mk=p;save()}}
 function cl(){wake(false);autom();rd.cl=1;$('#rd').hidden=true;$('#rn')&&$('#rn').remove();obs.disconnect();P.innerHTML='';rd.pdf.destroy();if(tab=='hoje')R()}
 function setZ(z){z=Math.min(4,Math.max(1,z));const r=z/Z;Z=z;build();wr.scrollLeft=ox*r-mx;wr.scrollTop=oy*r-my}
