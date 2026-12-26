@@ -37,6 +37,7 @@ a{color:var(--c)}
 
 /* Ícones minimalistas estilo Miro */
 .ico-svg{width:19px;height:19px;display:block;flex:none}
+.tb-svg{width:18px;height:18px;display:block}
 
 /* Streak hero estilo Duolingo */
 .streak-card{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--s)),var(--s));border:1px solid color-mix(in srgb,var(--c) 28%,var(--bd));border-radius:24px;padding:16px;margin-bottom:12px}
@@ -115,13 +116,13 @@ details.tut-box{background:var(--s2);border:1px solid var(--bd);border-radius:16
 details.tut-box summary{font-weight:700;color:var(--t);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details.tut-box p,details.tut-box ul{margin:9px 0 0;font-size:13.5px;color:color-mix(in srgb,var(--t) 88%,#fff);line-height:1.55}
 details.tut-box ul{padding-left:18px}
-details.tut-box li{margin-bottom:5px}
+details.tut-box li{margin-bottom:6px}
 .tut-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .tut-shot{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px;text-align:center}
 .tut-shot b{display:block;font-size:12px;margin-bottom:6px;color:var(--c)}
 .tut-shot small{display:block;font-size:11.5px;color:color-mix(in srgb,var(--t) 82%,#fff);margin-top:6px;line-height:1.35}
 .tut-shot svg{width:100%;height:auto;border-radius:8px;display:block}
-.tb-ref{display:inline-grid;place-items:center;width:24px;height:20px;border-radius:6px;background:var(--bg);border:1px solid var(--bd);font-size:11px;font-weight:700;vertical-align:middle;margin:0 2px}
+.tb-ref{display:inline-grid;place-items:center;width:26px;height:24px;border-radius:7px;background:var(--bg);border:1px solid var(--bd);color:var(--c);vertical-align:middle;margin:0 3px}
 
 /* Navegação inferior */
 nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:3px;background:color-mix(in srgb,var(--s) 90%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--bd);border-radius:24px;padding:5px;box-shadow:0 8px 28px #0007;z-index:5}
@@ -136,8 +137,8 @@ nav b.on{background:var(--c-soft);color:var(--c)}
 .dm .pgw canvas:last-child{touch-action:none;z-index:3;pointer-events:auto}
 .pgw canvas:last-child{z-index:2;pointer-events:none}
 #pn{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:12px;background:#000a;color:#fff;font-size:13px;padding:5px 11px;border-radius:14px;z-index:4}
-.tb{max-width:calc(100% - 12px);overflow-x:auto;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:2px;background:#1c1d22ee;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:5px;border-radius:26px;box-shadow:0 6px 24px #0006;z-index:4}
-.tb button{background:none;border:0;color:#fff;margin:0;padding:9px 8px;border-radius:18px;font-size:15px;flex:none}.tb .on{background:var(--c);color:var(--c-ink)}
+.tb{max-width:calc(100% - 12px);overflow-x:auto;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:2px;background:#1c1d22ee;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:5px;border-radius:26px;box-shadow:0 6px 24px #0006;z-index:4}
+.tb button{background:none;border:0;color:#fff;margin:0;padding:9px 8px;border-radius:18px;font-size:14px;font-weight:700;flex:none;display:grid;place-items:center}.tb .on{background:var(--c);color:var(--c-ink)}
 .mk{position:absolute;left:0;right:0;height:0;border-top:3px solid #e5252a;pointer-events:none;font-size:12px;color:#fff;z-index:4}.mk span{position:absolute;right:0;top:-1px;background:#e5252a;padding:0 4px;border-radius:0 0 0 8px;pointer-events:auto;white-space:nowrap}.mk i{display:inline-block;padding:8px 12px;font-style:normal}.mh{touch-action:none}.pgw canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 
 /* Modais & Gaveta compacta de notas */
@@ -162,21 +163,21 @@ nav b.on{background:var(--c-soft);color:var(--c)}
   <b data-t=hoje><svg class=ico-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.8 6.5 4.8 4 6v12.5c2.5-1.2 5.5-1.2 8 .5 2.5-1.7 5.5-1.7 8-.5V6c-2.5-1.2-5.5-1.2-8 .5Z"/><path d="M12 6.5V19"/></svg>Hoje</b>
   <b data-t=livros><svg class=ico-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>Biblioteca</b>
   <b data-t=stats><svg class=ico-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-4"/></svg><span class=nav-st-lbl>Stats</span></b>
-  <b data-t=cfg><svg class=ico-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>Ajustes</b>
+  <b data-t=cfg><svg class=ico-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>Ajustes</b>
 </nav>
 <div id=rd hidden><div id=wr><div id=pages></div></div><div id=pn></div>
 <div class=tb>
-  <button onclick=cl() title="Fechar PDF">✕</button>
-  <button id=pb onclick=togglePause() title="Pausar/Retomar timer da sessão">⏸</button>
-  <button onclick=mark() title="Marcador de página">🔖</button>
-  <button onclick=openReaderNotes() title="Notas privadas">📝</button>
-  <button id=bd onclick=toggleEditMode() title="Modo edição (liga/desliga)">✎</button>
-  <button data-k=hl onclick="tl('hl')" title="Marca-texto">🖍</button>
-  <button data-k=er onclick="tl('er')" title="Borracha">🧽</button>
-  <button onclick=und() title="Desfazer">↩</button>
+  <button onclick=cl() title="Fechar PDF" data-ico=close></button>
+  <button id=pb onclick=togglePause() title="Pausar/Retomar timer da sessão" data-ico=pause></button>
+  <button onclick=mark() title="Marcador de página" data-ico=bookmark></button>
+  <button onclick=openReaderNotes() title="Notas privadas" data-ico=notes></button>
+  <button id=bd onclick=toggleEditMode() title="Modo edição (liga/desliga)" data-ico=edit></button>
+  <button data-k=hl data-ico=hl onclick="tl('hl')" title="Marca-texto"></button>
+  <button data-k=er data-ico=er onclick="tl('er')" title="Borracha"></button>
+  <button onclick=und() title="Desfazer" data-ico=undo></button>
   <button onclick=rt() title="Tema do PDF">Aa</button>
-  <button onclick="zb(.8)" title="Diminuir zoom">−</button>
-  <button onclick="zb(1.25)" title="Aumentar zoom">+</button>
+  <button onclick="zb(.8)" title="Diminuir zoom" data-ico=zoomOut></button>
+  <button onclick="zb(1.25)" title="Aumentar zoom" data-ico=zoomIn></button>
 </div></div>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -184,18 +185,36 @@ const APP_NAME='App de Leitura JR';
 const APP_ICON='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#1b1510"/><rect x="34" y="42" width="112" height="92" rx="18" fill="#65c485"/><path d="M146 62h12a16 16 0 0 1 0 32h-12" fill="none" stroke="#65c485" stroke-width="10" stroke-linecap="round"/><path d="M90 58v62M60 66c12-4 22 0 30 8 8-8 18-12 30-8v44c-12-4-22 0-30 8-8-8-18-12-30-8z" fill="#14110d"/></svg>');
 (()=>{const add=(rel,sz)=>{const l=document.createElement('link');l.rel=rel;if(sz)l.sizes=sz;l.href=APP_ICON;document.head.append(l)};add('icon');add('apple-touch-icon','180x180')})();
 
+/* Ícones SVG padronizados da barra do leitor e do tutorial */
+const TB_ICONS={
+  close:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  pause:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg>',
+  play:'<svg class=tb-svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>',
+  bookmark:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4V4Z"/></svg>',
+  notes:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+  edit:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>',
+  hl:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h3l6-6"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>',
+  er:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>',
+  undo:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+  zoomOut:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+  zoomIn:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
+};
+const tbIco=k=>`<span class=tb-ref>${TB_ICONS[k]||''}</span>`;
+const mountToolbarIcons=()=>document.querySelectorAll('.tb [data-ico]').forEach(el=>{const k=el.dataset.ico;if(TB_ICONS[k])el.innerHTML=TB_ICONS[k]});
+mountToolbarIcons();
+
 /* Versionamento diário: 1 versão por dia */
-const VER='1.0.2';
+const VER='1.0.3';
 const VER_AT='26/12/2026 (diário)';
 const CHANGELOG=[
+  {v:'1.0.3',d:'26/12/2026',items:[
+    'Barra de ferramentas do leitor padronizada com ícones SVG minimalistas (sem emojis antigos).',
+    'Tutorial sincronizado com os mesmos ícones SVG da barra do leitor.'
+  ]},
   {v:'1.0.2',d:'26/12/2026',items:[
     'Barra inferior com ícones minimalistas padronizados e rótulo Estatísticas (quando couber).',
     'Backup automático ativando sozinho na 1ª abertura do dia (sem ficar pendente).',
-    'Tutorial atualizado com os botões atuais do leitor e aviso de que ⏸ controla o mesmo timer de fora.',
     'Stats e Hoje: tempo acima de 60 min convertido para horas e minutos.'
-  ]},
-  {v:'1.0.1',d:'25/12/2026',items:[
-    'Setas das prateleiras (⬅️ ➡️ na estante, ⬆️ ⬇️ entre estantes), avisos de PDF e descarte de sessão.'
   ]}
 ];
 const PALETTES=[
@@ -242,7 +261,7 @@ const idb=async(m,k,v)=>{const d=await db;return new Promise(r=>{const o=d.trans
 
 const isPaused=()=>!!+L.pz;
 const activeMs=()=>{const ts=+L.ts;if(!ts)return 0;const pt=+L.pt||0,cp=isPaused()?(Date.now()-(+L.pz||Date.now())):0;return Math.max(0,Date.now()-ts-pt-cp)};
-const syncPauseUi=()=>{const pb=$('#pb');if(!pb)return;const p=isPaused();pb.textContent=p?'▶':'⏸';pb.className=p?'on':''};
+const syncPauseUi=()=>{const pb=$('#pb');if(!pb)return;const p=isPaused();pb.innerHTML=p?TB_ICONS.play:TB_ICONS.pause;pb.className=p?'on':''};
 const applyTheme=()=>{
   const pal=PALETTES.find(p=>p.c==S.color)||PALETTES[0];
   const r=document.documentElement.style;
@@ -362,7 +381,7 @@ hoje(){
   <div class=panel>
     <div class=hero><svg viewBox="0 0 200 200"><circle class=tr cx=100 cy=100 r=90 /><circle id=rg class=pr cx=100 cy=100 r=90 stroke-dasharray=565.5 stroke-dashoffset=565.5 /></svg><div class=ctr><div id=tm>${mm(m*60)}</div><small id=tmsub>${run?(paused?'pausado · pág. '+(+L.sp||0):'começou na pág. '+(+L.sp||0)):'foco de leitura'}</small></div></div>
     ${run?'':`<div class=ch>${[10,15,20,30,45,60].map(x=>`<button class="${x==m?'on':''}" onclick="setM(${x})">${x}</button>`).join('')}</div><div class=st><button onclick="setM(${m-5})">−5</button><b>${m} min</b><button onclick="setM(${m+5})">+5</button></div><small class=sg>Sugestão progressiva: ${g} min${g!=m?` · <u onclick="setM(${g})">usar</u>`:''}</small>`}
-    ${run?`<div class=row2><button class="btn sec" onclick="togglePause()">${paused?'▶ Retomar':'⏸ Pausar'}</button><button class=btn onclick="stop()">Finalizar leitura</button></div><button class="btn danger" style="margin-top:8px" onclick="discardSession()">Descartar sessão</button>`:`<button class=btn onclick="start()">Começar sessão de leitura</button>`}
+    ${run?`<div class=row2><button class="btn sec" onclick="togglePause()">${paused?'▶ Retomar':'⏸ Pausar'}</button><button class="btn" onclick="stop()">Finalizar leitura</button></div><button class="btn danger" style="margin-top:8px" onclick="discardSession()">Descartar sessão</button>`:`<button class="btn" onclick="start()">Começar sessão de leitura</button>`}
     <small class=sg>Hoje: ${fmtDur(sum(td,'m'))} · ${sum(td,'p')} páginas lidas</small>
   </div>
   ${b?`<div class=card onclick="openBookModal(${b.id})" style="cursor:pointer"><div class=cv style="background:${cv(b)}">${cvHtml(b)}</div><div class=fl><b>${esc(b.title)}</b><div class=bar><i style="width:${pct(b)}%"></i></div><small>pág. ${b.page} de ${b.pages} · ${pct(b)}%${(b.notes||[]).length?' · '+(b.notes.length)+' nota(s)':''}</small></div></div>`:`<div class=card onclick="tab='livros';R()" style="cursor:pointer">Toque aqui para adicionar seu primeiro livro na estante.</div>`}`;
@@ -454,12 +473,12 @@ cfg(){
           <li><b>↑ ↓</b> movem entre <i>Lendo agora</i>, <i>A seguir</i> e <i>Finalizados</i>.</li>
         </ul>
       </details>
-      <details class=tut-box><summary>Leitor de PDF (barra atual) <span>▾</span></summary>
+      <details class=tut-box open><summary>Leitor de PDF (barra atual) <span>▾</span></summary>
         <ul>
-          <li><span class=tb-ref>✕</span> fecha e salva a posição.</li>
-          <li><span class=tb-ref>⏸</span> pausa/retoma <b>o timer da sessão (o mesmo de fora da aba Hoje)</b> — sincroniza nos dois lugares.</li>
-          <li><span class=tb-ref>🔖</span> marca/remove página (só no botão) · <span class=tb-ref>📝</span> gaveta compacta de notas privadas.</li>
-          <li><span class=tb-ref>✎</span> liga/desliga edição (2º toque volta a rolar) · <span class=tb-ref>🖍</span> marca-texto · <span class=tb-ref>🧽</span> borracha · <span class=tb-ref>↩</span> desfazer · <span class=tb-ref>Aa</span> tema · <span class=tb-ref>−/+</span> zoom.</li>
+          <li>${tbIco('close')} fecha e salva a posição.</li>
+          <li>${tbIco('pause')} pausa/retoma <b>o timer da sessão (o mesmo de fora da aba Hoje)</b> — sincroniza nos dois lugares.</li>
+          <li>${tbIco('bookmark')} marca/remove página (só no botão) · ${tbIco('notes')} gaveta compacta de notas privadas.</li>
+          <li>${tbIco('edit')} liga/desliga edição (2º toque volta a rolar) · ${tbIco('hl')} marca-texto · ${tbIco('er')} borracha · ${tbIco('undo')} desfazer · <span class=tb-ref>Aa</span> tema · ${tbIco('zoomOut')}/${tbIco('zoomIn')} zoom.</li>
         </ul>
       </details>
       <details class=tut-box><summary>Aba Estatísticas <span>▾</span></summary>
