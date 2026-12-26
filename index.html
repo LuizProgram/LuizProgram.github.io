@@ -137,8 +137,13 @@ nav b.on{background:var(--c-soft);color:var(--c)}
 .dm .pgw canvas:last-child{touch-action:none;z-index:3;pointer-events:auto}
 .pgw canvas:last-child{z-index:2;pointer-events:none}
 #pn{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:12px;background:#000a;color:#fff;font-size:13px;padding:5px 11px;border-radius:14px;z-index:4}
-.tb{max-width:calc(100% - 12px);overflow-x:auto;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:2px;background:#1c1d22ee;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:5px;border-radius:26px;box-shadow:0 6px 24px #0006;z-index:4}
-.tb button{background:none;border:0;color:#fff;margin:0;padding:9px 8px;border-radius:18px;font-size:14px;font-weight:700;flex:none;display:grid;place-items:center}.tb .on{background:var(--c);color:var(--c-ink)}
+.tb{max-width:calc(100% - 12px);overflow-x:auto;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:2px;background:#1c1d22ee;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:5px 7px;border-radius:26px;box-shadow:0 6px 24px #0006;z-index:4}
+.tb button{background:none;border:0;color:#fff;margin:0;padding:9px 8px;border-radius:18px;font-size:14px;font-weight:700;flex:none;display:grid;place-items:center;position:relative}.tb .on{background:var(--c);color:var(--c-ink)}
+.hl-dot{width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.45);display:block}
+.hl-pop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;background:#1c1d22f5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 10px;box-shadow:0 10px 28px #0009;z-index:6}
+.hl-pop[hidden]{display:none}
+.hl-sw{width:26px;height:26px;border-radius:8px;border:2px solid transparent;padding:0;margin:0;cursor:pointer}
+.hl-sw.on{border-color:#fff;transform:scale(1.08)}
 .mk{position:absolute;left:0;right:0;height:0;border-top:3px solid #e5252a;pointer-events:none;font-size:12px;color:#fff;z-index:4}.mk span{position:absolute;right:0;top:-1px;background:#e5252a;padding:0 4px;border-radius:0 0 0 8px;pointer-events:auto;white-space:nowrap}.mk i{display:inline-block;padding:8px 12px;font-style:normal}.mh{touch-action:none}.pgw canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 
 /* Modais & Gaveta compacta de notas */
@@ -166,18 +171,18 @@ nav b.on{background:var(--c-soft);color:var(--c)}
   <b data-t=cfg><svg class=ico-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>Ajustes</b>
 </nav>
 <div id=rd hidden><div id=wr><div id=pages></div></div><div id=pn></div>
+<div id=hlPop class=hl-pop hidden></div>
 <div class=tb>
   <button onclick=cl() title="Fechar PDF" data-ico=close></button>
   <button id=pb onclick=togglePause() title="Pausar/Retomar timer da sessão" data-ico=pause></button>
   <button onclick=mark() title="Marcador de página" data-ico=bookmark></button>
   <button onclick=openReaderNotes() title="Notas privadas" data-ico=notes></button>
   <button id=bd onclick=toggleEditMode() title="Modo edição (liga/desliga)" data-ico=edit></button>
-  <button data-k=hl data-ico=hl onclick="tl('hl')" title="Marca-texto"></button>
+  <button id=hlBtn data-k=hl data-ico=hl title="Marca-texto (segure para cores)"></button>
+  <button id=hlColBtn onclick=toggleHlPop() title="Cor do marca-texto"><span class=hl-dot id=hlDot></span></button>
   <button data-k=er data-ico=er onclick="tl('er')" title="Borracha"></button>
   <button onclick=und() title="Desfazer" data-ico=undo></button>
   <button onclick=rt() title="Tema do PDF">Aa</button>
-  <button onclick="zb(.8)" title="Diminuir zoom" data-ico=zoomOut></button>
-  <button onclick="zb(1.25)" title="Aumentar zoom" data-ico=zoomIn></button>
 </div></div>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -194,27 +199,33 @@ const TB_ICONS={
   notes:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
   edit:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>',
   hl:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h3l6-6"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>',
+  hlPalette:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg>',
   er:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>',
-  undo:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
-  zoomOut:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 12h14"/></svg>',
-  zoomIn:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
+  undo:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>'
 };
+const HL_COLORS=[
+  {c:'#f59e0b',n:'Amarelo'},
+  {c:'#22c55e',n:'Verde'},
+  {c:'#38bdf8',n:'Azul'},
+  {c:'#ec4899',n:'Rosa'},
+  {c:'#fb923c',n:'Laranja'}
+];
 const tbIco=k=>`<span class=tb-ref>${TB_ICONS[k]||''}</span>`;
 const mountToolbarIcons=()=>document.querySelectorAll('.tb [data-ico]').forEach(el=>{const k=el.dataset.ico;if(TB_ICONS[k])el.innerHTML=TB_ICONS[k]});
 mountToolbarIcons();
 
 /* Versionamento diário: 1 versão por dia */
-const VER='1.0.3';
+const VER='1.0.4';
 const VER_AT='26/12/2026 (diário)';
 const CHANGELOG=[
-  {v:'1.0.3',d:'26/12/2026',items:[
-    'Barra de ferramentas do leitor padronizada com ícones SVG minimalistas (sem emojis antigos).',
-    'Tutorial sincronizado com os mesmos ícones SVG da barra do leitor.'
+  {v:'1.0.4',d:'26/12/2026',items:[
+    'Removidos − e + da barra do leitor (zoom por pinça e 2 toques).',
+    'Botão de cor do marca-texto na barra + retângulo de cores ao segurar o marca-texto.',
+    'Tutorial atualizado com o seletor de cor e o gesto de zoom.'
   ]},
-  {v:'1.0.2',d:'26/12/2026',items:[
-    'Barra inferior com ícones minimalistas padronizados e rótulo Estatísticas (quando couber).',
-    'Backup automático ativando sozinho na 1ª abertura do dia (sem ficar pendente).',
-    'Stats e Hoje: tempo acima de 60 min convertido para horas e minutos.'
+  {v:'1.0.3',d:'26/12/2026',items:[
+    'Barra de ferramentas do leitor padronizada com ícones SVG minimalistas.',
+    'Tutorial sincronizado com os mesmos ícones SVG da barra do leitor.'
   ]}
 ];
 const PALETTES=[
@@ -225,7 +236,7 @@ const PALETTES=[
   {id:'lavanda',n:'Lavanda',c:'#a388f5',s:'rgba(163,136,245,.16)',i:'#160e2e'}
 ];
 const $=s=>document.querySelector(s),L=localStorage,esc=s=>String(s).replace(/[<>&"]/g,c=>'&#'+c.charCodeAt()+';');
-let S=JSON.parse(L.rt||'{"books":[],"ses":[],"goal":12,"color":"#65c485","remOn":false,"remTime":"18:00"}'),tab='hoje',AC,qLib='',dragId=null,cfgSub='geral';
+let S=JSON.parse(L.rt||'{"books":[],"ses":[],"goal":12,"color":"#65c485","hlColor":"#f59e0b","remOn":false,"remTime":"18:00"}'),tab='hoje',AC,qLib='',dragId=null,cfgSub='geral';
 const save=()=>L.rt=JSON.stringify(S);
 const day=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const days=()=>[...new Set(S.ses.map(s=>s.d))];
@@ -262,12 +273,14 @@ const idb=async(m,k,v)=>{const d=await db;return new Promise(r=>{const o=d.trans
 const isPaused=()=>!!+L.pz;
 const activeMs=()=>{const ts=+L.ts;if(!ts)return 0;const pt=+L.pt||0,cp=isPaused()?(Date.now()-(+L.pz||Date.now())):0;return Math.max(0,Date.now()-ts-pt-cp)};
 const syncPauseUi=()=>{const pb=$('#pb');if(!pb)return;const p=isPaused();pb.innerHTML=p?TB_ICONS.play:TB_ICONS.pause;pb.className=p?'on':''};
+const syncHlDot=()=>{const dot=$('#hlDot');if(dot)dot.style.background=S.hlColor||'#f59e0b'};
 const applyTheme=()=>{
   const pal=PALETTES.find(p=>p.c==S.color)||PALETTES[0];
   const r=document.documentElement.style;
   r.setProperty('--c',pal.c);r.setProperty('--c-soft',pal.s);
   r.setProperty('--c-ink',S.th=='claro'||S.th=='sepia'?'#ffffff':pal.i);
   if(S.th&&S.th!='escuro')document.documentElement.dataset.th=S.th;else delete document.documentElement.dataset.th;
+  syncHlDot();
 };
 const syncNavLabels=()=>{
   const el=$('.nav-st-lbl');
@@ -478,7 +491,8 @@ cfg(){
           <li>${tbIco('close')} fecha e salva a posição.</li>
           <li>${tbIco('pause')} pausa/retoma <b>o timer da sessão (o mesmo de fora da aba Hoje)</b> — sincroniza nos dois lugares.</li>
           <li>${tbIco('bookmark')} marca/remove página (só no botão) · ${tbIco('notes')} gaveta compacta de notas privadas.</li>
-          <li>${tbIco('edit')} liga/desliga edição (2º toque volta a rolar) · ${tbIco('hl')} marca-texto · ${tbIco('er')} borracha · ${tbIco('undo')} desfazer · <span class=tb-ref>Aa</span> tema · ${tbIco('zoomOut')}/${tbIco('zoomIn')} zoom.</li>
+          <li>${tbIco('edit')} liga/desliga edição (2º toque volta a rolar) · ${tbIco('hl')} marca-texto (<b>aperte e segure</b> para abrir o seletor de cores) · <span class=tb-ref><span class=hl-dot style="background:${esc(S.hlColor||'#f59e0b')};width:10px;height:10px"></span></span> abre o retângulo de cores do marcador · ${tbIco('er')} borracha · ${tbIco('undo')} desfazer · <span class=tb-ref>Aa</span> tema.</li>
+          <li><b>Zoom:</b> use pinça com 2 dedos ou <b>2 toques rápidos</b> na página para alternar zoom.</li>
         </ul>
       </details>
       <details class=tut-box><summary>Aba Estatísticas <span>▾</span></summary>
@@ -703,14 +717,49 @@ async function requestOpenPdf(id){
 
 /* Leitor de PDF simplificado */
 const COL=['#1a5cff','#e5252a','#111111','#16a34a','#f59e0b'],wr=$('#wr'),P=$('#pages');
-let rd,Z=1,obs,cp=1,mx=0,my=0,ox=0,oy=0,pd=0,pk=1,rp=null,rz,lw=0;
+let rd,Z=1,obs,cp=1,mx=0,my=0,ox=0,oy=0,pd=0,pk=1,rp=null,rz,lw=0,lastTap=0,hlHoldT=0,hlLongFired=false;
 const pw=()=>wr.clientWidth*Z,ph=()=>pw()*rd.ar,pgEl=n=>P.children[n-1],A=n=>rd.a[n]||(rd.a[n]=[]),sv=()=>L['a'+rd.id]=JSON.stringify(rd.a);
+
+function renderHlPop(){
+  const pop=$('#hlPop');if(!pop)return;
+  const curC=S.hlColor||'#f59e0b';
+  pop.innerHTML=HL_COLORS.map(x=>`<button class="hl-sw${x.c===curC?' on':''}" style="background:${x.c}" title="${x.n}" onclick="setHlColor('${x.c}')"></button>`).join('');
+}
+function toggleHlPop(force=null){
+  const pop=$('#hlPop');if(!pop)return;
+  renderHlPop();
+  const show=force===null?pop.hidden:!!force;
+  pop.hidden=!show;
+}
+function setHlColor(c){
+  S.hlColor=c;save();syncHlDot();renderHlPop();
+  tl('hl');toggleHlPop(false);
+  const item=HL_COLORS.find(x=>x.c===c);
+  toast('Marca-texto: '+(item?item.n:'cor salva'));
+}
+
+(()=>{
+  const btn=$('#hlBtn');if(!btn)return;
+  const clearHold=()=>{clearTimeout(hlHoldT);hlHoldT=0};
+  btn.addEventListener('pointerdown',()=>{
+    hlLongFired=false;
+    clearHold();
+    hlHoldT=setTimeout(()=>{hlLongFired=true;toggleHlPop(true)},450);
+  });
+  btn.addEventListener('pointerup',()=>{
+    const fired=hlLongFired;clearHold();
+    if(!fired)tl('hl');
+  });
+  btn.addEventListener('pointercancel',clearHold);
+  btn.addEventListener('pointerleave',clearHold);
+})();
+
 async function openPdf(id,cachedBuf=null){
   const buf=cachedBuf||await idb('get',id);
   if(!buf){toast('Livro sem anexo, adicione um.');return}
   const b=S.books.find(x=>x.id==id),pdf=await pdfjsLib.getDocument({data:buf.slice(0)}).promise,v=(await pdf.getPage(1)).getViewport({scale:1});
   rp=null;rd={id,pdf,ar:v.height/v.width,a:JSON.parse(L['a'+id]||'{}'),tool:'pen',ci:0,draw:false};Z=1;
-  $('#rd').className=S.rt||'';$('#rd').hidden=false;wake(!isPaused());syncPauseUi();
+  $('#rd').className=S.rt||'';$('#rd').hidden=false;toggleHlPop(false);syncHlDot();wake(!isPaused());syncPauseUi();
   $('#bd').className='';P.classList.remove('dm');document.querySelectorAll('.tb [data-k]').forEach(b=>b.className='');
   build();wr.scrollTop=b.mk?(b.mk.n-1)*(ph()+10)+b.mk.y*ph()-wr.clientHeight/3:((+L['p'+id]||1)-1)*(ph()+10)
 }
@@ -724,11 +773,17 @@ function paint(n){const o=pgEl(n)&&pgEl(n).querySelector('canvas:last-child');if
 function bind(o,n){
   let s=null;
   const pt=e=>{const r=o.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]},er=e=>{const[x,y]=pt(e);rd.a[n]=A(n).filter(t=>!t.p.some(q=>Math.hypot(q[0]-x,(q[1]-y)*rd.ar)<.03));paint(n)};
-  o.onpointerdown=e=>{if(!rd.draw)return;o.setPointerCapture(e.pointerId);if(rd.tool=='er')return er(e);s={t:rd.tool,c:rd.tool=='hl'?'#f59e0b':COL[rd.ci],p:[pt(e)]};A(n).push(s)};
+  o.onpointerdown=e=>{
+    toggleHlPop(false);
+    if(!rd.draw)return;o.setPointerCapture(e.pointerId);
+    if(rd.tool=='er')return er(e);
+    s={t:rd.tool,c:rd.tool=='hl'?(S.hlColor||'#f59e0b'):COL[rd.ci],p:[pt(e)]};A(n).push(s);
+  };
   o.onpointermove=e=>{if(!rd.draw)return;if(rd.tool=='er'){if(e.buttons)er(e)}else if(s){s.p.push(pt(e));paint(n)}};
   o.onpointerup=()=>{s=null;if(rd.draw)sv()};
 }
 function toggleEditMode(){
+  toggleHlPop(false);
   rd.draw=!rd.draw;
   if(rd.draw){
     if(!rd.tool||rd.tool=='er')rd.tool='pen';
@@ -743,6 +798,7 @@ function toggleEditMode(){
 }
 const tl=t=>{
   if(rd.draw&&rd.tool==t)return toggleEditMode();
+  toggleHlPop(false);
   rd.tool=t;rd.draw=true;$('#bd').className='on';P.classList.add('dm');
   document.querySelectorAll('.tb [data-k]').forEach(b=>b.className=b.dataset.k==t?'on':'');
 };
@@ -759,13 +815,23 @@ h.onpointerup=h.onpointercancel=()=>{clearInterval(t);h.onpointermove=h.onpointe
 function unmark(){const b=bk();delete b.mk;save();document.querySelectorAll('.mk').forEach(x=>x.remove());toast('Marcador removido')}
 function mark(){const b=bk(),e=document.querySelector('.mk');if(e){const r=e.getBoundingClientRect(),w=wr.getBoundingClientRect();if(r.bottom>w.top&&r.top<w.bottom)return unmark()}b.mk=mpos();save();document.querySelectorAll('.mk').forEach(x=>x.remove());pm(b.mk.n);toast('Marcado na pág. '+b.mk.n)}
 function autom(){const b=bk(),p=mpos(),m=b&&b.mk;if(b&&(!m||p.n>m.n||(p.n==m.n&&p.y>m.y))){b.mk=p;save()}}
-function cl(){wake(false);autom();rd.cl=1;$('#rd').hidden=true;$('#rn')&&$('#rn').remove();obs.disconnect();P.innerHTML='';rd.pdf.destroy();if(tab=='hoje')R()}
+function cl(){wake(false);autom();toggleHlPop(false);rd.cl=1;$('#rd').hidden=true;$('#rn')&&$('#rn').remove();obs.disconnect();P.innerHTML='';rd.pdf.destroy();if(tab=='hoje')R()}
 function setZ(z){z=Math.min(4,Math.max(1,z));const r=z/Z;Z=z;build();wr.scrollLeft=ox*r-mx;wr.scrollTop=oy*r-my}
-function zb(f){mx=wr.clientWidth/2;my=wr.clientHeight/2;ox=wr.scrollLeft+mx;oy=wr.scrollTop+my;setZ(Z*f)}
 const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
 wr.addEventListener('touchstart',e=>{if(e.touches.length==2&&rd&&!rd.draw){pd=dist(e);pk=1;const r=wr.getBoundingClientRect();mx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left;my=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;ox=wr.scrollLeft+mx;oy=wr.scrollTop+my;P.style.transformOrigin=ox+'px '+(oy-8)+'px'}},{passive:true});
 wr.addEventListener('touchmove',e=>{if(pd&&e.touches.length==2){pk=Math.min(4/Z,Math.max(1/Z,dist(e)/pd));P.style.transform=`scale(${pk})`}},{passive:true});
 wr.addEventListener('touchend',e=>{if(pd&&e.touches.length<2){pd=0;P.style.transform='';setZ(Z*pk)}});
+wr.addEventListener('click',e=>{
+  if(!rd||rd.draw||e.target.closest('.mk'))return;
+  const now=Date.now();
+  if(now-lastTap<300){
+    const r=wr.getBoundingClientRect();
+    mx=(e.clientX||r.width/2)-r.left;my=(e.clientY||r.height/2)-r.top;
+    ox=wr.scrollLeft+mx;oy=wr.scrollTop+my;
+    setZ(Z>1.05?1:2);
+    lastTap=0;
+  }else lastTap=now;
+});
 wr.addEventListener('scroll',()=>{if(!rd||rd.cl)return;if(wr.clientWidth!=lw)return;rp=mpos();cp=Math.min(rd.pdf.numPages,Math.max(1,Math.floor((wr.scrollTop+wr.clientHeight/3)/(ph()+10))+1));$('#pn').textContent=cp+' / '+rd.pdf.numPages+(+L.ts?' · lidas: '+Math.max(0,cp-(+L.sp||0)):'');L['p'+rd.id]=cp});
 function rzf(){if(!rd||rd.cl||$('#rd').hidden||wr.clientWidth==lw)return;clearTimeout(rz);rz=setTimeout(()=>{if(wr.clientWidth==lw)return;const m=rp||{n:cp,y:0};build();wr.scrollLeft=0;wr.scrollTop=(m.n-1)*(ph()+10)+m.y*ph()-wr.clientHeight/3},200)}
 addEventListener('resize',rzf);addEventListener('orientationchange',rzf);new ResizeObserver(rzf).observe(wr);
