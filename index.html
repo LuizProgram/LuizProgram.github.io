@@ -94,8 +94,8 @@ textarea{min-height:72px;resize:vertical}
 
 /* Stats */
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.tile{background:var(--s);border:1px solid var(--bd);border-radius:18px;padding:14px}.tile b{display:block;font:800 24px/1.1 -apple-system,system-ui,sans-serif}
-.b7{display:flex;gap:6px;margin-top:12px}.b7>span{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}.b7 .bw{height:92px;width:100%;display:flex;align-items:flex-end}.b7 i{display:block;width:100%;background:var(--c);border-radius:7px;min-height:4px}.b7 b{font-size:12px}.b7 small{font-size:10px;line-height:1.2}
+.tile{background:var(--s);border:1px solid var(--bd);border-radius:18px;padding:14px}.tile b{display:block;font:800 20px/1.15 -apple-system,system-ui,sans-serif}
+.b7{display:flex;gap:6px;margin-top:12px}.b7>span{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}.b7 .bw{height:92px;width:100%;display:flex;align-items:flex-end}.b7 i{display:block;width:100%;background:var(--c);border-radius:7px;min-height:4px}.b7 b{font-size:11px;white-space:nowrap}.b7 small{font-size:10px;line-height:1.2}
 .hm{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.hm i{aspect-ratio:1;background:var(--c);border-radius:6px}
 .tag-ok{display:inline-block;background:var(--c-soft);color:var(--c);font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;margin-left:6px}
 
@@ -186,6 +186,7 @@ const VER='1.0.2';
 const VER_AT='26/12/2026 (diário)';
 const CHANGELOG=[
   {v:'1.0.2',d:'26/12/2026',items:[
+    'Stats e Hoje: tempo acima de 60 min convertido para horas e minutos.',
     'Pop-up de novidades acumulativo (mostra versões não vistas após ausências) com rolagem própria.',
     'Tutorial expandido em Ajustes: link para baixar PDFs, instalação no iOS/Android, aba Stats, Ajustes, backup 1x/dia e alarme.',
     'Leitor de PDF: ✎ liga/desliga edição (2º toque volta a rolar), 🖍 marca-texto e gaveta compacta de notas privadas.'
@@ -227,6 +228,8 @@ const bStatus=b=>b.st||(b.page>=b.pages?'done':(cur()&&cur().id==b.id||b.page>0?
 const cur=()=>S.books.find(b=>b.id==S.cur)||S.books.find(b=>b.st=='reading')||S.books[0];
 const pct=b=>Math.min(100,Math.round(100*(b.page||0)/(b.pages||1)));
 const sum=(a,k)=>a.reduce((x,s)=>x+(s[k]||0),0),mm=s=>String(s/60|0).padStart(2,0)+':'+String(s%60).padStart(2,0);
+const fmtDur=m=>{const n=Math.max(0,Math.round(+m||0));if(n<60)return n+' min';const h=(n/60)|0,r=n%60;return r?`${h} ${h===1?'hora':'horas'} e ${r} min`:`${h} ${h===1?'hora':'horas'}`};
+const fmtDurShort=m=>{const n=Math.max(0,Math.round(+m||0));if(n<60)return n+'m';const h=(n/60)|0,r=n%60;return r?`${h}h${String(r).padStart(2,'0')}`:`${h}h`};
 const cv=b=>{let h=0;for(const c of b.title)h=(h*31+c.charCodeAt())%360;return`linear-gradient(145deg,hsl(${h} 36% 38%),hsl(${(h+36)%360} 36% 22%))`};
 const cvHtml=b=>b.cover?`<img src="${esc(b.cover)}" alt="">`:esc(b.title[0]);
 const back=n=>{const d=new Date();d.setDate(d.getDate()-6+n);return d};
@@ -351,7 +354,7 @@ hoje(){
     <div class=hero><svg viewBox="0 0 200 200"><circle class=tr cx=100 cy=100 r=90 /><circle id=rg class=pr cx=100 cy=100 r=90 stroke-dasharray=565.5 stroke-dashoffset=565.5 /></svg><div class=ctr><div id=tm>${mm(m*60)}</div><small id=tmsub>${run?(paused?'pausado · pág. '+(+L.sp||0):'começou na pág. '+(+L.sp||0)):'foco de leitura'}</small></div></div>
     ${run?'':`<div class=ch>${[10,15,20,30,45,60].map(x=>`<button class="${x==m?'on':''}" onclick="setM(${x})">${x}</button>`).join('')}</div><div class=st><button onclick="setM(${m-5})">−5</button><b>${m} min</b><button onclick="setM(${m+5})">+5</button></div><small class=sg>Sugestão progressiva: ${g} min${g!=m?` · <u onclick="setM(${g})">usar</u>`:''}</small>`}
     ${run?`<div class=row2><button class="btn sec" onclick="togglePause()">${paused?'▶ Retomar':'⏸ Pausar'}</button><button class=btn onclick="stop()">Finalizar leitura</button></div><button class="btn danger" style="margin-top:8px" onclick="discardSession()">🗑 Descartar sessão</button>`:`<button class=btn onclick="start()">Começar sessão de leitura</button>`}
-    <small class=sg>Hoje: ${sum(td,'m')} min · ${sum(td,'p')} páginas lidas</small>
+    <small class=sg>Hoje: ${fmtDur(sum(td,'m'))} · ${sum(td,'p')} páginas lidas</small>
   </div>
   ${b?`<div class=card onclick="openBookModal(${b.id})" style="cursor:pointer"><div class=cv style="background:${cv(b)}">${cvHtml(b)}</div><div class=fl><b>${esc(b.title)}</b><div class=bar><i style="width:${pct(b)}%"></i></div><small>pág. ${b.page} de ${b.pages} · ${pct(b)}%${(b.notes||[]).length?' · '+(b.notes.length)+' nota(s)':''}</small></div></div>`:`<div class=card onclick="tab='livros';R()" style="cursor:pointer">Toque aqui para adicionar seu primeiro livro na estante.</div>`}`;
 },
@@ -398,8 +401,8 @@ stats(){
   S.ses.forEach(s=>wd[new Date(s.d+'T12:00').getDay()]+=s.m);
   return`${brandBar()}<h2>Estatísticas</h2>
   <div class=panel>
-    <small>Últimos 7 dias · minutos e páginas</small>
-    <div class=b7>${w7.map(x=>`<span><div class=bw><i style="height:${x.m/mx*100}%"></i></div><b>${x.m}m</b><small>${x.p} pág · ${x.l}</small></span>`).join('')}</div>
+    <small>Últimos 7 dias · tempo e páginas</small>
+    <div class=b7>${w7.map(x=>`<span><div class=bw><i style="height:${x.m/mx*100}%"></i></div><b>${fmtDurShort(x.m)}</b><small>${x.p} pág · ${x.l}</small></span>`).join('')}</div>
   </div>
   <div class=panel>
     <div class=toprow style="margin-bottom:6px"><b>Meta de Leitura de ${yr}</b><span class=tag-ok>${fin>=S.goal?'Concluída':'No ritmo'}</span></div>
@@ -407,7 +410,7 @@ stats(){
     <div class=bar><i style="width:${Math.min(100,Math.round(100*fin/(S.goal||1)))}%"></i></div>
     <small>~${Math.max(1,Math.ceil(S.goal/12))} livro(s) por mês mantém você na meta.</small>
   </div>
-  <div class=g>${t(a7+' min','7 dias · '+(b7?(a7>=b7?'+':'')+Math.round(100*(a7-b7)/b7)+'%':'sem comp.'))}${t(sum(w7,'p'),'páginas em 7 dias')}${t(streak()+' d','sequência atual')}${t(bs+' d','melhor sequência')}${t(tm?N[wd.indexOf(Math.max(...wd))]:'–','melhor dia')}${t(tm?Math.round(tp/(tm/60)):'–','páginas / hora')}</div>
+  <div class=g>${t(fmtDur(a7),'7 dias · '+(b7?(a7>=b7?'+':'')+Math.round(100*(a7-b7)/b7)+'%':'sem comp.'))}${t(sum(w7,'p'),'páginas em 7 dias')}${t(streak()+' d','sequência atual')}${t(bs+' d','melhor sequência')}${t(tm?N[wd.indexOf(Math.max(...wd))]:'–','melhor dia')}${t(tm?Math.round(tp/(tm/60)):'–','páginas / hora')}</div>
   <div class=panel><small>Atividade · últimos 28 dias</small><div class=hm>${hm}</div></div>`;
 },
 cfg(){
@@ -451,7 +454,7 @@ cfg(){
       </details>
       <details class=tut-box><summary>📊 Aba Stats (estatísticas) <span>▾</span></summary>
         <ul>
-          <li>Mostra minutos e páginas dos últimos 7 dias, meta anual e mapa de atividade dos últimos 28 dias.</li>
+          <li>Mostra tempo (convertido em horas acima de 60 min) e páginas dos últimos 7 dias, meta anual e mapa de atividade dos últimos 28 dias.</li>
           <li>Indica <b>melhor dia</b> da semana (quais dias você mais lê), sequência atual, melhor sequência e páginas/hora.</li>
         </ul>
       </details>
@@ -509,12 +512,12 @@ function stop(){
   if(isPaused()){L.pt=String((+L.pt||0)+Math.max(0,Date.now()-(+L.pz||Date.now())));L.pz=''}
   const active=activeMs(),m=Math.max(1,Math.round(active/6e4)),pMin=Math.round((+L.pt||0)/6e4);
   const b=cur(),sp=+L.sp||0,c=b?[b.mk&&b.mk.n,+L['p'+b.id]].find(x=>x>sp):0,d=document.createElement('div');d.id='fs';
-  d.innerHTML='<div><h2>Finalizar leitura</h2><p>'+m+' min ativos'+(pMin?' · '+pMin+' min pausados':'')+(b?' · começou na pág. '+sp:'')+'</p>'+(b?'<small>Parei na página</small><input id=fp type=text inputmode=numeric pattern="[0-9]*" value="'+(c||'')+'" onfocus="this.select()" oninput="syn(0,'+sp+')"><small>ou: páginas lidas</small><input id=fr type=text inputmode=numeric pattern="[0-9]*" value="'+(c?c-sp:'')+'" onfocus="this.select()" oninput="syn(1,'+sp+')">':'')+'<button class=btn style="margin-top:12px" onclick="fin('+m+')">Salvar e finalizar</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">🗑 Descartar sessão</button><button class="btn sec" style="margin-top:8px" onclick="$(\'#fs\').remove()">Continuar lendo</button></div>';document.body.append(d)
+  d.innerHTML='<div><h2>Finalizar leitura</h2><p>'+fmtDur(m)+' ativos'+(pMin?' · '+fmtDur(pMin)+' pausados':'')+(b?' · começou na pág. '+sp:'')+'</p>'+(b?'<small>Parei na página</small><input id=fp type=text inputmode=numeric pattern="[0-9]*" value="'+(c||'')+'" onfocus="this.select()" oninput="syn(0,'+sp+')"><small>ou: páginas lidas</small><input id=fr type=text inputmode=numeric pattern="[0-9]*" value="'+(c?c-sp:'')+'" onfocus="this.select()" oninput="syn(1,'+sp+')">':'')+'<button class=btn style="margin-top:12px" onclick="fin('+m+')">Salvar e finalizar</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">🗑 Descartar sessão</button><button class="btn sec" style="margin-top:8px" onclick="$(\'#fs\').remove()">Continuar lendo</button></div>';document.body.append(d)
 }
 const syn=(w,sp)=>{const a=$('#fp'),r=$('#fr');if(w)a.value=r.value===''?'':sp+(+r.value||0);else r.value=a.value===''?'':Math.max(0,(+a.value||0)-sp)};
 function fin(m){const b=cur(),sp=+L.sp||0,a=$('#fp'),r=$('#fr'),q=b?Math.min(b.pages,Math.max(0,a.value!==''?+a.value||0:r.value!==''?sp+(+r.value||0):sp)):0,p=b?Math.max(0,q-sp):0;S.ses.push({d:day(),m,p,b:b&&b.id});if(b){b.page=Math.max(b.page,q);if(b.page>=b.pages&&!b.fin){b.fin=day();b.st='done';S.cur=(S.books.find(x=>bStatus(x)=='reading')||S.books.find(x=>bStatus(x)=='next')||b).id}}L.ts='';L.pt='0';L.pz='';wake(false);$('#fs').remove();save();R()}
 function beep(){try{AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.value=.5;o.start();o.stop(AC.currentTime+.6)}catch(e){}navigator.vibrate&&navigator.vibrate([300,100,300])}
-let AL;function alarm(on){clearInterval(AL);const o=$('#al');o&&o.remove();if(!on)return;beep();AL=setInterval(beep,1600);const d=document.createElement('div');d.id='al';d.innerHTML='<div><h2>⏰ Tempo!</h2><p>Você completou '+L.tg+' min de leitura.</p><button class=btn onclick="alarm(false)">Parar alarme e continuar</button><button class="btn sec" style="margin-top:8px" onclick="L.tg=+L.tg+5;L.bp=\'\';alarm(false)">Mais 5 minutos</button><button class="btn sec" style="margin-top:8px" onclick="stop()">Finalizar leitura</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">🗑 Descartar sessão</button></div>';document.body.append(d)}
+let AL;function alarm(on){clearInterval(AL);const o=$('#al');o&&o.remove();if(!on)return;beep();AL=setInterval(beep,1600);const d=document.createElement('div');d.id='al';d.innerHTML='<div><h2>⏰ Tempo!</h2><p>Você completou '+fmtDur(L.tg)+' de leitura.</p><button class=btn onclick="alarm(false)">Parar alarme e continuar</button><button class="btn sec" style="margin-top:8px" onclick="L.tg=+L.tg+5;L.bp=\'\';alarm(false)">Mais 5 minutos</button><button class="btn sec" style="margin-top:8px" onclick="stop()">Finalizar leitura</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">🗑 Descartar sessão</button></div>';document.body.append(d)}
 setInterval(()=>{
   if(+L.ts){
     const s=activeMs()/1e3|0,g=(+L.tg||S.tm||gmin())*60,e=$('#tm'),sub=$('#tmsub');
