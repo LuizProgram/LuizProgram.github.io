@@ -29,6 +29,7 @@
 body{margin:0;font:15px/1.42 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--bg);color:var(--t);padding:calc(env(safe-area-inset-top) + 12px) 16px calc(108px + env(safe-area-inset-bottom))}
 small{color:var(--m);font-size:13px}
 h2{font:700 28px/1.15 -apple-system,system-ui,sans-serif;margin:4px 0 14px;letter-spacing:-.4px}
+a{color:var(--c)}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .brand{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--m);font-weight:700;margin-bottom:8px}
 .brand img{width:22px;height:22px;border-radius:7px;display:block}
@@ -107,10 +108,16 @@ textarea{min-height:72px;resize:vertical}
 .set-row:last-child{border-bottom:0;padding-bottom:0}
 .set-row:first-child{padding-top:0}
 .bt{display:inline-block;padding:10px 13px;border-radius:14px;background:var(--s2);border:1px solid var(--bd);margin:3px 3px 3px 0;cursor:pointer}
-details.tut-box{background:var(--s2);border:1px solid var(--bd);border-radius:16px;padding:11px 13px;margin:8px 0}
-details.tut-box summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
-details.tut-box p,details.tut-box ul{margin:8px 0 0;font-size:13px;color:var(--m);line-height:1.5}
+details.tut-box{background:var(--s2);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin:9px 0}
+details.tut-box summary{font-weight:700;color:var(--t);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.tut-box p,details.tut-box ul{margin:9px 0 0;font-size:13.5px;color:color-mix(in srgb,var(--t) 88%,#fff);line-height:1.55}
 details.tut-box ul{padding-left:18px}
+details.tut-box li{margin-bottom:5px}
+.tut-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tut-shot{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px;text-align:center}
+.tut-shot b{display:block;font-size:12px;margin-bottom:6px;color:var(--c)}
+.tut-shot small{display:block;font-size:11.5px;color:color-mix(in srgb,var(--t) 82%,#fff);margin-top:6px;line-height:1.35}
+.tut-shot svg{width:100%;height:auto;border-radius:8px;display:block}
 
 /* Navegação inferior */
 nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:4px;background:color-mix(in srgb,var(--s) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--bd);border-radius:24px;padding:5px;box-shadow:0 8px 28px #0007;z-index:5}
@@ -134,17 +141,18 @@ nav b.on{background:var(--c-soft);color:var(--c)}
 #al,#fs,#wn,#bm,#am,#pm{position:fixed;inset:0;z-index:20;background:#000c;display:grid;place-items:center;padding:18px;overflow:auto}
 #al>div,#fs>div,#wn>div,#bm>div,#am>div,#pm>div{background:var(--s);border:1px solid var(--bd);border-radius:26px;padding:20px;width:100%;max-width:440px}
 #al>div,#fs>div,#wn>div,#pm>div{text-align:center}
+#wn>div{max-height:78dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #rn{position:fixed;inset:0;z-index:20;background:transparent;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(76px + env(safe-area-inset-bottom))}
 #rn>div{pointer-events:auto;width:100%;max-width:440px;max-height:42vh;overflow:auto;background:color-mix(in srgb,var(--s) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:22px;padding:14px;box-shadow:0 12px 32px #0009}
 #wn h2{font-size:22px;margin:0 0 4px}
-#wn ul{text-align:left;margin:10px 0 14px;padding-left:18px;font-size:13px;line-height:1.45;color:var(--t)}
+#wn ul{text-align:left;margin:6px 0 12px;padding-left:18px;font-size:13px;line-height:1.45;color:var(--t)}
 #wn li{margin-bottom:5px}
 .note-it{background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:8px 0;text-align:left}
 .note-it .nh{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--c);font-weight:700;margin-bottom:4px}
 .ts{position:fixed;top:calc(env(safe-area-inset-top) + 50px);left:50%;transform:translateX(-50%);background:#000e;color:#fff;padding:9px 15px;border-radius:14px;z-index:30;font-size:14px;max-width:92vw;text-align:center}
 .warn-ban{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fbbf24;border-radius:16px;padding:11px 14px;margin-bottom:12px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .drag-over{outline:2px dashed var(--c);outline-offset:2px}
-@media print{nav,#rd,.ts,#al,#fs,#wn,#bm,#am,#pm,#rn{display:none!important}body{padding:0;background:#fff;color:#000}.panel,.tut-box{background:#fff;border-color:#ccc;color:#000}}
+@media print{nav,#rd,.ts,#al,#fs,#wn,#bm,#am,#pm,#rn{display:none!important}body{padding:0;background:#fff;color:#000}.panel,.tut-box,.tut-shot{background:#fff;border-color:#ccc;color:#000}}
 </style></head><body>
 <div id=v></div>
 <nav>
@@ -173,23 +181,19 @@ const APP_NAME='App de Leitura JR';
 const APP_ICON='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#1b1510"/><rect x="34" y="42" width="112" height="92" rx="18" fill="#65c485"/><path d="M146 62h12a16 16 0 0 1 0 32h-12" fill="none" stroke="#65c485" stroke-width="10" stroke-linecap="round"/><path d="M90 58v62M60 66c12-4 22 0 30 8 8-8 18-12 30-8v44c-12-4-22 0-30 8-8-8-18-12-30-8z" fill="#14110d"/></svg>');
 (()=>{const add=(rel,sz)=>{const l=document.createElement('link');l.rel=rel;if(sz)l.sizes=sz;l.href=APP_ICON;document.head.append(l)};add('icon');add('apple-touch-icon','180x180')})();
 
-const VER='1.6.1';
-const VER_AT='26/12/2026 às 19:22';
+/* Versionamento diário: 1 versão por dia (mesmo se editar 10x no dia) */
+const VER='1.0.2';
+const VER_AT='26/12/2026 (diário)';
 const CHANGELOG=[
-  {v:'1.6.1',d:'26/12/2026',items:[
-    'Barra do PDF simplificada: ✎ alterna modo edição/leitura (2º toque volta a rolar) e 🖍 ativa marca-texto.',
-    'Gaveta compacta de notas privadas sem escurecer o fundo inteiro, com histórico recolhido.',
-    'Aba Tutorial em Ajustes com guia completo e exportação para PDF/impressão.'
+  {v:'1.0.2',d:'26/12/2026',items:[
+    'Pop-up de novidades acumulativo (mostra versões não vistas após ausências) com rolagem própria.',
+    'Tutorial expandido em Ajustes: link para baixar PDFs, instalação no iOS/Android, aba Stats, Ajustes, backup 1x/dia e alarme.',
+    'Leitor de PDF: ✎ liga/desliga edição (2º toque volta a rolar), 🖍 marca-texto e gaveta compacta de notas privadas.'
   ]},
-  {v:'1.6.0',d:'26/12/2026',items:[
-    'Setas das prateleiras: ⬅️ ➡️ ordenam na mesma estante e ⬆️ ⬇️ mudam de prateleira.',
-    'Backup automático restrito à 1ª abertura do dia (L.autoBkDay).'
-  ]},
-  {v:'1.5.0',d:'25/12/2026',items:[
-    'Avisos de PDF ausente, confirmação ao substituir/remover PDF e preferência para iniciar o timer.'
+  {v:'1.0.1',d:'25/12/2026',items:[
+    'Setas das prateleiras (⬅️ ➡️ na estante, ⬆️ ⬇️ entre estantes), avisos de PDF e descarte de sessão.'
   ]}
 ];
-const NOTES=CHANGELOG[0].items;
 const PALETTES=[
   {id:'matcha',n:'Matcha',c:'#65c485',s:'rgba(101,196,133,.16)',i:'#0b1a10'},
   {id:'dourado',n:'Dourado',c:'#e5c158',s:'rgba(229,193,88,.16)',i:'#1f1604'},
@@ -318,6 +322,20 @@ function onDropShelf(e,targetSt,targetBookId=null){
   save();R();
 }
 
+const tutShots=()=>`
+<div class=tut-imgs>
+  <div class=tut-shot>
+    <b>iPhone / iOS (Safari)</b>
+    <svg viewBox="0 0 180 110"><rect width="180" height="110" rx="10" fill="#1e1913"/><rect x="18" y="12" width="144" height="62" rx="8" fill="#272018"/><text x="90" y="38" fill="#f5efe6" font-size="11" text-anchor="middle" font-family="sans-serif">Compartilhar (⬆)</text><text x="90" y="56" fill="#65c485" font-size="11" text-anchor="middle" font-family="sans-serif" font-weight="bold">Adicionar à Tela de Início</text><rect x="52" y="82" width="76" height="18" rx="6" fill="#65c485"/><text x="90" y="95" fill="#0b1a10" font-size="10" text-anchor="middle" font-family="sans-serif" font-weight="bold">Abrir como App</text></svg>
+    <small>No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</small>
+  </div>
+  <div class=tut-shot>
+    <b>Android (Chrome)</b>
+    <svg viewBox="0 0 180 110"><rect width="180" height="110" rx="10" fill="#1e1913"/><rect x="18" y="12" width="144" height="62" rx="8" fill="#272018"/><text x="90" y="38" fill="#f5efe6" font-size="11" text-anchor="middle" font-family="sans-serif">Menu (⋮) no canto</text><text x="90" y="56" fill="#65c485" font-size="11" text-anchor="middle" font-family="sans-serif" font-weight="bold">Instalar / Tela inicial</text><rect x="52" y="82" width="76" height="18" rx="6" fill="#65c485"/><text x="90" y="95" fill="#0b1a10" font-size="10" text-anchor="middle" font-family="sans-serif" font-weight="bold">Abrir como App</text></svg>
+    <small>No Chrome, toque em ⋮ e escolha Instalar app ou Adicionar à tela inicial.</small>
+  </div>
+</div>`;
+
 const V={
 hoje(){
   const b=cur(),g=gmin(),run=+L.ts,paused=isPaused(),m=run?(+L.tg||S.tm||g):(S.tm||g),D=new Set(days()),td=S.ses.filter(s=>s.d==day()),st=streak(),readToday=D.has(day());
@@ -398,12 +416,58 @@ cfg(){
   if(cfgSub=='tutorial'){
     return`${brandBar()}<h2>Tutorial</h2>${subBar}
     <div class=panel>
-      <div class=toprow style="margin-bottom:4px"><b>Como usar o ${APP_NAME}</b><button class=pill-btn style="padding:6px 12px;font-size:12px" onclick="window.print()">Salvar / Imprimir PDF</button></div>
-      <small>Guia offline para novos leitores e histórico de atualizações.</small>
-      <details class=tut-box open><summary>⏱ Timer e ofensiva <span>▾</span></summary><ul><li>Escolha os minutos ou use a sugestão progressiva.</li><li>Use <b>Pausar</b> quando interromper e <b>Descartar sessão</b> se apertou sem querer.</li><li>Ao finalizar, informe a página atual para atualizar progresso e sequência.</li></ul></details>
-      <details class=tut-box><summary>📚 Biblioteca, PDFs e capas <span>▾</span></summary><ul><li>Use <b>⬅️ ➡️</b> para ordenar na prateleira e <b>⬆️ ⬇️</b> para mover entre estantes.</li><li>PDFs ficam salvos localmente no aparelho; se faltar anexo, use <b>Anexar PDF</b>.</li><li>Capas são geradas da 1ª página offline ou via <b>Buscar capa</b>.</li></ul></details>
-      <details class=tut-box><summary>📖 Leitor de PDF (barra simplificada) <span>▾</span></summary><ul><li><b>✕</b> fecha o PDF · <b>⏸</b> pausa/retoma · <b>🔖</b> marca/remove página.</li><li><b>📝</b> abre a gaveta compacta de notas privadas sem esconder o topo.</li><li><b>✎</b> liga/desliga o modo edição (2º toque volta a rolar) · <b>🖍</b> marca-texto · <b>🧽</b> borracha · <b>↩</b> desfazer · <b>Aa</b> tema · <b>−/+</b> zoom.</li></ul></details>
-      <details class=tut-box open><summary>✨ Novidades & histórico de versões <span>▾</span></summary>${CHANGELOG.map(c=>`<p><b>v${c.v}</b> (${c.d})</p><ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join('')}</details>
+      <div class=toprow style="margin-bottom:4px"><b>Guia completo do ${APP_NAME}</b><button class=pill-btn style="padding:6px 12px;font-size:12px" onclick="window.print()">Salvar / Imprimir PDF</button></div>
+      <small>Tudo o que você precisa para instalar, baixar livros, ler e manter seus dados.</small>
+      <details class=tut-box open><summary>📲 1º uso: instalar na tela inicial <span>▾</span></summary>
+        <p>Na primeira vez que abrir no navegador, adicione à tela inicial para usar como app e <b>sempre abra por ele</b> (dados e PDFs ficam isolados no app).</p>
+        ${tutShots()}
+      </details>
+      <details class=tut-box open><summary>📥 Baixar PDFs e adicionar no app <span>▾</span></summary>
+        <ul>
+          <li>Site para baixar PDF: <a href="https://drivedepobre.com/livros" target="_blank" rel="noopener">https://drivedepobre.com/livros</a>.</li>
+          <li><b>Depois de baixar:</b> vá em <b>Biblioteca → + Adicionar</b> (ou abra um livro sem anexo e toque em <b>Anexar PDF</b>) para importar o arquivo para dentro do app.</li>
+          <li>As capas são geradas da 1ª página offline ou via <b>Buscar capa</b>.</li>
+        </ul>
+      </details>
+      <details class=tut-box><summary>⏱ Hoje: timer, pausa e ofensiva <span>▾</span></summary>
+        <ul>
+          <li>Escolha a duração ou aceite a sugestão progressiva.</li>
+          <li><b>Pausar/Retomar</b> segura o relógio sem perder o tempo ativo; <b>Descartar sessão</b> cancela sem salvar.</li>
+          <li>Ao finalizar, informe a página atual para atualizar progresso e foguinho diário.</li>
+        </ul>
+      </details>
+      <details class=tut-box><summary>📚 Biblioteca e prateleiras <span>▾</span></summary>
+        <ul>
+          <li><b>⬅️ ➡️</b> mudam a ordem do livro dentro da mesma prateleira.</li>
+          <li><b>⬆️ ⬇️</b> movem entre <i>Lendo agora</i>, <i>A seguir</i> e <i>Finalizados</i>.</li>
+        </ul>
+      </details>
+      <details class=tut-box><summary>📖 Leitor de PDF (barra simplificada) <span>▾</span></summary>
+        <ul>
+          <li><b>✕</b> fecha e salva a posição · <b>⏸</b> pausa/retoma · <b>🔖</b> marca/remove página (só no botão).</li>
+          <li><b>📝</b> abre a gaveta compacta de notas privadas sem esconder o trecho de cima.</li>
+          <li><b>✎</b> liga/desliga o modo edição (2º toque volta a rolar) · <b>🖍</b> marca-texto · <b>🧽</b> borracha · <b>↩</b> desfazer · <b>Aa</b> tema · <b>−/+</b> zoom.</li>
+        </ul>
+      </details>
+      <details class=tut-box><summary>📊 Aba Stats (estatísticas) <span>▾</span></summary>
+        <ul>
+          <li>Mostra minutos e páginas dos últimos 7 dias, meta anual e mapa de atividade dos últimos 28 dias.</li>
+          <li>Indica <b>melhor dia</b> da semana (quais dias você mais lê), sequência atual, melhor sequência e páginas/hora.</li>
+        </ul>
+      </details>
+      <details class=tut-box><summary>⚙️ Ajustes, alarme e backup diário <span>▾</span></summary>
+        <ul>
+          <li><b>Meta anual & Cor/Fundo:</b> ajuste sua meta de livros e o tema visual.</li>
+          <li><b>Lembrete diário & .ics:</b> defina o horário para lembrar de ler e baixe o alarme recorrente para o calendário do iPhone.</li>
+          <li><b>Backup automático:</b> roda apenas <b>1x por dia na 1ª abertura</b> (mantendo os últimos 7 dias).</li>
+          <li><b>Exportar/Importar JSON:</b> use para mover dados entre aparelhos (PDFs precisam ser anexados novamente).</li>
+          <li><b>Atualizar app:</b> limpa cache antigo sem apagar seus dados.</li>
+        </ul>
+      </details>
+      <details class=tut-box open><summary>✨ Novidades & versões diárias <span>▾</span></summary>
+        <p>Versões seguem o padrão diário (várias alterações no mesmo dia mantêm a mesma versão).</p>
+        ${CHANGELOG.map(c=>`<p><b>v${c.v}</b> (${c.d})</p><ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join('')}
+      </details>
     </div>`;
   }
   return`${brandBar()}<h2>Ajustes</h2>${subBar}
@@ -531,7 +595,6 @@ function addNote(id){const b=S.books.find(x=>x.id==id),t=$('#ntxt').value.trim()
 function editNote(id,i,fromReader=false){const b=S.books.find(x=>x.id==id);if(!b||!b.notes||!b.notes[i])return;const curN=b.notes[i],txt=prompt('Editar nota privada:',curN.t);if(txt===null)return;const pg=prompt('Página da nota:',String(curN.p||b.page||''));b.notes[i]={...curN,t:txt.trim()||curN.t,p:pg===null?curN.p:(+pg||0)};save();R();if(fromReader)openReaderNotes(true);else openBookModal(id)}
 function delNote(id,i,fromReader=false){const b=S.books.find(x=>x.id==id);if(!b||!b.notes)return;b.notes.splice(i,1);save();R();if(fromReader)openReaderNotes(true);else openBookModal(id)}
 
-/* Gaveta compacta de notas privadas no leitor */
 function openReaderNotes(showHistory=false){
   if(!rd)return;
   const b=S.books.find(x=>x.id==rd.id);if(!b)return;
@@ -562,11 +625,24 @@ function toast(t){const d=document.createElement('div');d.className='ts';d.textC
 function del(id){if(confirm('Remover livro?')){S.books=S.books.filter(b=>b.id!=id);save();R()}}
 function exp(){const a=document.createElement('a');L.lb=Date.now();a.href=URL.createObjectURL(new Blob([JSON.stringify({S,ann:Object.fromEntries(Object.entries(L).filter(([k])=>/^a\d/.test(k)))})]));a.download='leitura-jr-backup.json';a.click()}
 
+function unseenChangelog(){
+  const seen=L.seenVer||'0.0.0';
+  const cmp=(a,b)=>{
+    const pa=a.split('.').map(Number),pb=b.split('.').map(Number);
+    for(let i=0;i<3;i++){if((pa[i]||0)!==(pb[i]||0))return (pa[i]||0)-(pb[i]||0)}
+    return 0;
+  };
+  const newer=CHANGELOG.filter(c=>cmp(c.v,seen)>0);
+  return newer.length?newer.slice(0,8):CHANGELOG.slice(0,1);
+}
 function showWhatsNew(force=false){
   if(!force&&L.seenVer===VER)return;
   if($('#wn'))return;
+  const list=force?CHANGELOG.slice(0,6):unseenChangelog();
   const d=document.createElement('div');d.id='wn';
-  d.innerHTML='<div><h2>Novidades · '+VER+'</h2><small>'+esc(APP_NAME)+' · '+esc(VER_AT)+'</small><ul>'+NOTES.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><button class=btn onclick="L.seenVer=\''+VER+'\';$(\'#wn\').remove()">Entendi</button></div>';
+  d.innerHTML='<div><h2>Novidades · '+VER+'</h2><small>'+esc(APP_NAME)+' · '+esc(VER_AT)+'</small>'+
+    list.map(c=>'<p style="text-align:left;margin:10px 0 4px"><b>v'+esc(c.v)+'</b> <small>('+esc(c.d)+')</small></p><ul>'+c.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>').join('')+
+    '<button class=btn onclick="L.seenVer=\''+VER+'\';$(\'#wn\').remove()">Entendi</button></div>';
   document.body.append(d);
 }
 async function autoDailyCheck(){
