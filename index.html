@@ -99,9 +99,12 @@ textarea{min-height:72px;resize:vertical}
 /* Stats */
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .tile{background:var(--s);border:1px solid var(--bd);border-radius:18px;padding:14px}.tile b{display:block;font:800 20px/1.15 -apple-system,system-ui,sans-serif}
-.b7{display:flex;gap:6px;margin-top:12px}.b7>span{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}.b7 .bw{height:92px;width:100%;display:flex;align-items:flex-end}.b7 i{display:block;width:100%;background:var(--c);border-radius:7px;min-height:4px}.b7 b{font-size:11px;white-space:nowrap}.b7 small{font-size:10px;line-height:1.2}
+.b7{display:flex;gap:6px;margin-top:12px}.b7>span{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;user-select:none;-webkit-user-select:none;border-radius:12px;padding:4px 2px;transition:background .15s}.b7>span:active{background:var(--c-soft)}
+.b7 .bw{height:92px;width:100%;display:flex;align-items:flex-end}.b7 i{display:block;width:100%;background:var(--c);border-radius:7px;min-height:4px}.b7 b{font-size:11px;white-space:nowrap}.b7 small{font-size:10px;line-height:1.2}
+.b7 .edit-tag{font-size:9.5px;color:var(--c);font-weight:700;margin-top:1px}
 .hm{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.hm i{aspect-ratio:1;background:var(--c);border-radius:6px}
 .tag-ok{display:inline-block;background:var(--c-soft);color:var(--c);font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;margin-left:6px}
+.ses-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:7px 0;font-size:13px}
 
 /* Ajustes / Temas / Tutorial */
 .themes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
@@ -147,10 +150,10 @@ nav b.on{background:var(--c-soft);color:var(--c)}
 .mk{position:absolute;left:0;right:0;height:0;border-top:3px solid #e5252a;pointer-events:none;font-size:12px;color:#fff;z-index:4}.mk span{position:absolute;right:0;top:-1px;background:#e5252a;padding:0 4px;border-radius:0 0 0 8px;pointer-events:auto;white-space:nowrap}.mk i{display:inline-block;padding:8px 12px;font-style:normal}.mh{touch-action:none}.pgw canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 
 /* Modais & Gaveta compacta de notas */
-#al,#fs,#wn,#bm,#am,#pm{position:fixed;inset:0;z-index:20;background:#000c;display:grid;place-items:center;padding:18px;overflow:auto}
-#al>div,#fs>div,#wn>div,#bm>div,#am>div,#pm>div{background:var(--s);border:1px solid var(--bd);border-radius:26px;padding:20px;width:100%;max-width:440px}
-#al>div,#fs>div,#wn>div,#pm>div{text-align:center}
-#wn>div{max-height:78dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#al,#fs,#wn,#bm,#am,#pm,#tmEdit{position:fixed;inset:0;z-index:20;background:#000c;display:grid;place-items:center;padding:18px;overflow:auto}
+#al>div,#fs>div,#wn>div,#bm>div,#am>div,#pm>div,#tmEdit>div{background:var(--s);border:1px solid var(--bd);border-radius:26px;padding:20px;width:100%;max-width:440px}
+#al>div,#fs>div,#wn>div,#pm>div,#tmEdit>div{text-align:center}
+#wn>div,#tmEdit>div{max-height:82dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #rn{position:fixed;inset:0;z-index:20;background:transparent;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(76px + env(safe-area-inset-bottom))}
 #rn>div{pointer-events:auto;width:100%;max-width:440px;max-height:42vh;overflow:auto;background:color-mix(in srgb,var(--s) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:22px;padding:14px;box-shadow:0 12px 32px #0009}
 #wn h2{font-size:22px;margin:0 0 4px}
@@ -161,7 +164,7 @@ nav b.on{background:var(--c-soft);color:var(--c)}
 .ts{position:fixed;top:calc(env(safe-area-inset-top) + 50px);left:50%;transform:translateX(-50%);background:#000e;color:#fff;padding:9px 15px;border-radius:14px;z-index:30;font-size:14px;max-width:92vw;text-align:center}
 .warn-ban{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fbbf24;border-radius:16px;padding:11px 14px;margin-bottom:12px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .drag-over{outline:2px dashed var(--c);outline-offset:2px}
-@media print{nav,#rd,.ts,#al,#fs,#wn,#bm,#am,#pm,#rn{display:none!important}body{padding:0;background:#fff;color:#000}.panel,.tut-box,.tut-shot{background:#fff;border-color:#ccc;color:#000}}
+@media print{nav,#rd,.ts,#al,#fs,#wn,#bm,#am,#pm,#tmEdit,#rn{display:none!important}body{padding:0;background:#fff;color:#000}.panel,.tut-box,.tut-shot{background:#fff;border-color:#ccc;color:#000}}
 </style></head><body>
 <div id=v></div>
 <nav>
@@ -199,7 +202,6 @@ const TB_ICONS={
   notes:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
   edit:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>',
   hl:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h3l6-6"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>',
-  hlPalette:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg>',
   er:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>',
   undo:'<svg class=tb-svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>'
 };
@@ -215,17 +217,18 @@ const mountToolbarIcons=()=>document.querySelectorAll('.tb [data-ico]').forEach(
 mountToolbarIcons();
 
 /* Versionamento diário: 1 versão por dia */
-const VER='1.0.4';
-const VER_AT='26/12/2026 (diário)';
+const VER='1.0.5';
+const VER_AT='27/12/2026 (diário)';
 const CHANGELOG=[
+  {v:'1.0.5',d:'27/12/2026',items:[
+    'Editar tempo lido por dia na aba Estatísticas (segure no dia ou use Editar) sem alterar as páginas.',
+    'Gerenciador de sessões dos últimos 7 dias para ajustar ou remover registros individuais.',
+    'Trava de sanidade ao finalizar sessão caso o cálculo de páginas seja inconsistente.'
+  ]},
   {v:'1.0.4',d:'26/12/2026',items:[
     'Removidos − e + da barra do leitor (zoom por pinça e 2 toques).',
     'Botão de cor do marca-texto na barra + retângulo de cores ao segurar o marca-texto.',
     'Tutorial atualizado com o seletor de cor e o gesto de zoom.'
-  ]},
-  {v:'1.0.3',d:'26/12/2026',items:[
-    'Barra de ferramentas do leitor padronizada com ícones SVG minimalistas.',
-    'Tutorial sincronizado com os mesmos ícones SVG da barra do leitor.'
   ]}
 ];
 const PALETTES=[
@@ -380,6 +383,89 @@ const tutShots=()=>`
   </div>
 </div>`;
 
+/* Edição de tempo lido por dia (sem alterar páginas) */
+let dayHoldT=0,dayHoldFired=false;
+function onDayPointerDown(iso){
+  dayHoldFired=false;
+  clearTimeout(dayHoldT);
+  dayHoldT=setTimeout(()=>{dayHoldFired=true;openDayTimeModal(iso)},450);
+}
+function onDayPointerUp(iso){
+  const fired=dayHoldFired;clearTimeout(dayHoldT);
+  if(!fired)openDayTimeModal(iso);
+}
+function onDayPointerCancel(){clearTimeout(dayHoldT)}
+
+function openDayTimeModal(iso){
+  if($('#tmEdit'))$('#tmEdit').remove();
+  const list=S.ses.map((s,i)=>({...s,i})).filter(x=>x.d==iso);
+  const totalM=sum(list,'m');
+  const totalP=sum(list,'p');
+  const d=document.createElement('div');d.id='tmEdit';
+  d.innerHTML=`<div>
+    <div class=toprow><h2 style="margin:0;font-size:20px">Tempo lido · ${esc(iso)}</h2><button onclick="$('#tmEdit').remove()" style="margin:0">✕</button></div>
+    <small style="display:block;text-align:left;margin-bottom:8px">Altera apenas os minutos lidos no dia (páginas e livro não são apagados).</small>
+    <label style="display:block;text-align:left;font-size:13px;font-weight:700">Total do dia (minutos)</label>
+    <input id=dMin type=number min=0 max=1440 value=${totalM} onfocus="this.select()">
+    <div class=ch style="justify-content:flex-start;margin:6px 0 10px">
+      ${[15,30,45,60,90].map(x=>`<button onclick="$('#dMin').value=${x}">${x}m</button>`).join('')}
+    </div>
+    <button class=btn onclick="saveDayMinutes('${esc(iso)}')">Salvar tempo do dia</button>
+    ${list.length?`<button class="btn danger" style="margin-top:8px" onclick="clearDaySessions('${esc(iso)}')">Zerar tempo deste dia</button>`:''}
+    <hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">
+    <div style="text-align:left;font-size:13px;font-weight:700;margin-bottom:6px">Sessões do dia (${list.length} · ${totalP} pág)</div>
+    ${list.map(x=>{
+      const bkObj=S.books.find(b=>b.id==x.b);
+      return`<div class=ses-row>
+        <div style="min-width:0"><b>${x.m} min</b> · ${x.p||0} pág<br><small>${bkObj?esc(bkObj.title):'Sem livro'}</small></div>
+        <div style="display:flex;gap:4px">
+          <button style="margin:0;padding:6px 9px;font-size:12px" onclick="editSingleSession(${x.i},'${esc(iso)}')">Editar</button>
+          <button style="margin:0;padding:6px 9px;font-size:12px;color:#f87171" onclick="delSingleSession(${x.i},'${esc(iso)}')">✕</button>
+        </div>
+      </div>`;
+    }).join('')||'<small>Nenhuma sessão registrada neste dia.</small>'}
+  </div>`;
+  document.body.append(d);
+}
+function saveDayMinutes(iso){
+  const target=Math.max(0,Math.min(1440,Math.round(+$('#dMin').value||0)));
+  const idxs=S.ses.map((s,i)=>({s,i})).filter(x=>x.s.d==iso);
+  if(target===0){
+    S.ses=S.ses.filter(s=>s.d!=iso);
+  }else if(!idxs.length){
+    const b=cur();
+    S.ses.push({d:iso,m:target,p:0,b:b&&b.id});
+  }else{
+    const curSum=idxs.reduce((a,x)=>a+(x.s.m||0),0);
+    if(curSum<=0){
+      S.ses[idxs[0].i].m=target;
+    }else{
+      let rem=target;
+      idxs.forEach((x,k)=>{
+        if(k===idxs.length-1){S.ses[x.i].m=Math.max(0,rem)}
+        else{const v=Math.max(0,Math.round(target*(x.s.m||0)/curSum));S.ses[x.i].m=v;rem-=v}
+      });
+    }
+  }
+  save();$('#tmEdit').remove();R();toast('Tempo atualizado: '+fmtDur(target));
+}
+function clearDaySessions(iso){
+  if(!confirm('Remover todas as sessões de '+iso+'?'))return;
+  S.ses=S.ses.filter(s=>s.d!=iso);
+  save();$('#tmEdit').remove();R();toast('Dia zerado');
+}
+function editSingleSession(idx,iso){
+  const s=S.ses[idx];if(!s)return;
+  const v=prompt('Minutos desta sessão (páginas atuais: '+(s.p||0)+'):',String(s.m||0));
+  if(v===null)return;
+  const m=Math.max(0,Math.min(1440,Math.round(+v||0)));
+  s.m=m;save();R();openDayTimeModal(iso);toast('Sessão atualizada');
+}
+function delSingleSession(idx,iso){
+  if(!confirm('Apagar esta sessão?'))return;
+  S.ses.splice(idx,1);save();R();openDayTimeModal(iso);toast('Sessão removida');
+}
+
 const V={
 hoje(){
   const b=cur(),g=gmin(),run=+L.ts,paused=isPaused(),m=run?(+L.tg||S.tm||g):(S.tm||g),D=new Set(days()),td=S.ses.filter(s=>s.d==day()),st=streak(),readToday=D.has(day());
@@ -433,17 +519,17 @@ livros(){
 },
 stats(){
   const tm=sum(S.ses,'m'),tp=sum(S.ses,'p'),yr=day().slice(0,4),t=(a,b)=>`<div class=tile><b>${a}</b><small>${b}</small></div>`,
-  dd=n=>{const dt=back(n),x=S.ses.filter(s=>s.d==day(dt));return{l:'DSTQQSS'[dt.getDay()],m:sum(x,'m'),p:sum(x,'p')}},
+  dd=n=>{const dt=back(n),iso=day(dt),x=S.ses.filter(s=>s.d==iso);return{iso,l:'DSTQQSS'[dt.getDay()],m:sum(x,'m'),p:sum(x,'p')}},
   w7=[...Array(7)].map((_,i)=>dd(i)),mx=Math.max(1,...w7.map(x=>x.m)),a7=sum(w7,'m'),b7=sum([...Array(7)].map((_,i)=>dd(i-7)),'m'),
   wd=[0,0,0,0,0,0,0],N=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],
   bs=(()=>{let b=0,c=0,pv=null;for(const d of days().sort()){c=pv&&Math.round((new Date(d)-new Date(pv))/864e5)==1?c+1:1;b=Math.max(b,c);pv=d}return b})(),
   fin=S.books.filter(b=>bStatus(b)=='done'&&(!b.fin||b.fin.startsWith(yr))).length,
   hm=[...Array(28)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-27+i);const m=sum(S.ses.filter(s=>s.d==day(d)),'m');return`<i style="opacity:${m?(.3+Math.min(.7,m/60)).toFixed(2):.12}"></i>`}).join('');
   S.ses.forEach(s=>wd[new Date(s.d+'T12:00').getDay()]+=s.m);
-  return`${brandBar()}<h2>Estatísticas</h2>
+  return`${brandBar()}<div class=toprow><h2 style="margin:0">Estatísticas</h2><button class=pill-btn onclick="openDayTimeModal('${day()}')">Editar hoje</button></div>
   <div class=panel>
-    <small>Últimos 7 dias · tempo e páginas</small>
-    <div class=b7>${w7.map(x=>`<span><div class=bw><i style="height:${x.m/mx*100}%"></i></div><b>${fmtDurShort(x.m)}</b><small>${x.p} pág · ${x.l}</small></span>`).join('')}</div>
+    <div class=toprow style="margin-bottom:4px"><small>Últimos 7 dias · toque ou segure no dia para editar tempo</small></div>
+    <div class=b7>${w7.map(x=>`<span onpointerdown="onDayPointerDown('${x.iso}')" onpointerup="onDayPointerUp('${x.iso}')" onpointercancel="onDayPointerCancel()" onpointerleave="onDayPointerCancel()"><div class=bw><i style="height:${x.m/mx*100}%"></i></div><b>${fmtDurShort(x.m)}</b><small>${x.p} pág · ${x.l}</small><span class=edit-tag>editar</span></span>`).join('')}</div>
   </div>
   <div class=panel>
     <div class=toprow style="margin-bottom:6px"><b>Meta de Leitura de ${yr}</b><span class=tag-ok>${fin>=S.goal?'Concluída':'No ritmo'}</span></div>
@@ -495,10 +581,10 @@ cfg(){
           <li><b>Zoom:</b> use pinça com 2 dedos ou <b>2 toques rápidos</b> na página para alternar zoom.</li>
         </ul>
       </details>
-      <details class=tut-box><summary>Aba Estatísticas <span>▾</span></summary>
+      <details class=tut-box open><summary>Estatísticas e editar tempo lido <span>▾</span></summary>
         <ul>
-          <li>Mostra tempo (convertido em horas acima de 60 min) e páginas dos últimos 7 dias, meta anual e mapa de atividade dos últimos 28 dias.</li>
-          <li>Indica <b>melhor dia</b> da semana (quais dias você mais lê), sequência atual, melhor sequência e páginas/hora.</li>
+          <li>No gráfico de 7 dias, toque ou <b>aperte e segure</b> no dia (ou use <b>Editar hoje</b>) para ajustar os minutos lidos sem alterar as páginas.</li>
+          <li>Mostra tempo (convertido em horas acima de 60 min), meta anual, melhor dia, sequência atual e páginas/hora.</li>
         </ul>
       </details>
       <details class=tut-box><summary>Ajustes, alarme e backup diário <span>▾</span></summary>
@@ -555,11 +641,12 @@ function stop(){
   alarm(false);if($('#fs'))return;
   if(isPaused()){L.pt=String((+L.pt||0)+Math.max(0,Date.now()-(+L.pz||Date.now())));L.pz=''}
   const active=activeMs(),m=Math.max(1,Math.round(active/6e4)),pMin=Math.round((+L.pt||0)/6e4);
-  const b=cur(),sp=+L.sp||0,c=b?[b.mk&&b.mk.n,+L['p'+b.id]].find(x=>x>sp):0,d=document.createElement('div');d.id='fs';
-  d.innerHTML='<div><h2>Finalizar leitura</h2><p>'+fmtDur(m)+' ativos'+(pMin?' · '+fmtDur(pMin)+' pausados':'')+(b?' · começou na pág. '+sp:'')+'</p>'+(b?'<small>Parei na página</small><input id=fp type=text inputmode=numeric pattern="[0-9]*" value="'+(c||'')+'" onfocus="this.select()" oninput="syn(0,'+sp+')"><small>ou: páginas lidas</small><input id=fr type=text inputmode=numeric pattern="[0-9]*" value="'+(c?c-sp:'')+'" onfocus="this.select()" oninput="syn(1,'+sp+')">':'')+'<button class=btn style="margin-top:12px" onclick="fin('+m+')">Salvar e finalizar</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">Descartar sessão</button><button class="btn sec" style="margin-top:8px" onclick="$(\'#fs\').remove()">Continuar lendo</button></div>';document.body.append(d)
+  const b=cur(),sp=Math.min(b?b.pages:0,Math.max(0,+L.sp||0)),rawC=b?[b.mk&&b.mk.n,+L['p'+b.id]].find(x=>x>sp&&x<=b.pages):0,c=rawC||sp;
+  const d=document.createElement('div');d.id='fs';
+  d.innerHTML='<div><h2>Finalizar leitura</h2><p>'+fmtDur(m)+' ativos'+(pMin?' · '+fmtDur(pMin)+' pausados':'')+(b?' · começou na pág. '+sp:'')+'</p>'+(b?'<small>Parei na página</small><input id=fp type=text inputmode=numeric pattern="[0-9]*" value="'+c+'" onfocus="this.select()" oninput="syn(0,'+sp+')"><small>ou: páginas lidas</small><input id=fr type=text inputmode=numeric pattern="[0-9]*" value="'+Math.max(0,c-sp)+'" onfocus="this.select()" oninput="syn(1,'+sp+')">':'')+'<button class=btn style="margin-top:12px" onclick="fin('+m+')">Salvar e finalizar</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">Descartar sessão</button><button class="btn sec" style="margin-top:8px" onclick="$(\'#fs\').remove()">Continuar lendo</button></div>';document.body.append(d)
 }
 const syn=(w,sp)=>{const a=$('#fp'),r=$('#fr');if(w)a.value=r.value===''?'':sp+(+r.value||0);else r.value=a.value===''?'':Math.max(0,(+a.value||0)-sp)};
-function fin(m){const b=cur(),sp=+L.sp||0,a=$('#fp'),r=$('#fr'),q=b?Math.min(b.pages,Math.max(0,a.value!==''?+a.value||0:r.value!==''?sp+(+r.value||0):sp)):0,p=b?Math.max(0,q-sp):0;S.ses.push({d:day(),m,p,b:b&&b.id});if(b){b.page=Math.max(b.page,q);if(b.page>=b.pages&&!b.fin){b.fin=day();b.st='done';S.cur=(S.books.find(x=>bStatus(x)=='reading')||S.books.find(x=>bStatus(x)=='next')||b).id}}L.ts='';L.pt='0';L.pz='';wake(false);$('#fs').remove();save();R()}
+function fin(m){const b=cur(),sp=Math.min(b?b.pages:0,Math.max(0,+L.sp||0)),a=$('#fp'),r=$('#fr'),q=b?Math.min(b.pages,Math.max(0,a.value!==''?+a.value||0:r.value!==''?sp+(+r.value||0):sp)):0,p=b?Math.max(0,q-sp):0;S.ses.push({d:day(),m,p,b:b&&b.id});if(b){b.page=Math.max(b.page,q);if(b.page>=b.pages&&!b.fin){b.fin=day();b.st='done';S.cur=(S.books.find(x=>bStatus(x)=='reading')||S.books.find(x=>bStatus(x)=='next')||b).id}}L.ts='';L.pt='0';L.pz='';wake(false);$('#fs').remove();save();R()}
 function beep(){try{AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.value=.5;o.start();o.stop(AC.currentTime+.6)}catch(e){}navigator.vibrate&&navigator.vibrate([300,100,300])}
 let AL;function alarm(on){clearInterval(AL);const o=$('#al');o&&o.remove();if(!on)return;beep();AL=setInterval(beep,1600);const d=document.createElement('div');d.id='al';d.innerHTML='<div><h2>Tempo!</h2><p>Você completou '+fmtDur(L.tg)+' de leitura.</p><button class=btn onclick="alarm(false)">Parar alarme e continuar</button><button class="btn sec" style="margin-top:8px" onclick="L.tg=+L.tg+5;L.bp=\'\';alarm(false)">Mais 5 minutos</button><button class="btn sec" style="margin-top:8px" onclick="stop()">Finalizar leitura</button><button class="btn danger" style="margin-top:8px" onclick="discardSession()">Descartar sessão</button></div>';document.body.append(d)}
 setInterval(()=>{
